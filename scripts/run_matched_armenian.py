@@ -70,7 +70,9 @@ def log(root: Path, msg: str) -> None:
         f.write(line + "\n")
 
 
-def plan(root: Path, tokens: float) -> list[dict]:
+def plan(root: Path, tokens: float, micro: int = 1, save_every: int = 50) -> list[dict]:
+    """Every job in order. micro and save_every change memory use and how often a
+    resume point is written, never the training math (tests/test_resume.py)."""
     ck = root / "checkpoints"
     init = ck / f"{LANG}_{N_NEW}_meaninit"
     common = [
@@ -85,11 +87,11 @@ def plan(root: Path, tokens: float) -> list[dict]:
         "--batch",
         "16",
         "--micro-batch",
-        "1",
+        str(micro),
         "--order",
         "sequential",
         "--save-every",
-        "50",
+        str(save_every),
         "--seed",
         "0",
     ]
@@ -144,12 +146,12 @@ def best(ck: Path, prefix: str) -> tuple[str, dict]:
     return lr, reps[lr]
 
 
-def matched_text_job(root: Path, tokens: float) -> dict:
+def matched_text_job(root: Path, tokens: float, micro: int = 1, save_every: int = 50) -> dict:
     ck = root / "checkpoints"
     _, s1 = best(ck, "hye_stage1_new")
     lr, base = best(ck, "hye_base_emb")
     text_tokens = round(s1["bytes_seen"] / base["train_bytes_per_token"])
-    job = plan(root, tokens)[-1]  # a baseline job; swap name, lr, out and budget
+    job = plan(root, tokens, micro, save_every)[-1]  # a baseline job; swap name, lr, out, budget
     name = f"hye_base_emb_lr{lr}_text"
     cmd = list(job["cmd"])
     cmd[cmd.index("--lr") + 1] = lr
@@ -258,6 +260,16 @@ def main() -> int:
         default=MIN_RAM_START,
         help="GiB of free RAM required before a job starts",
     )
+    ap.add_argument(
+        "--micro-batch",
+        type=int,
+        default=1,
+        help="rows per forward pass (memory only; 1 fits the 4 GB laptop GPU, 4 a 16 GB T4)",
+    )
+    ap.add_argument("--save-every", type=int, default=50, help="steps between resume points")
+    ap.add_argument(
+        "--cooldown", type=float, default=COOLDOWN_S, help="seconds to rest the GPU between jobs"
+    )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument(
         "--allow-dirty",
@@ -268,7 +280,7 @@ def main() -> int:
 
     root = Path(args.root)
     (root / "logs").mkdir(parents=True, exist_ok=True)
-    jobs = plan(root, args.tokens)
+    jobs = plan(root, args.tokens, args.micro_batch, args.save_every)
     if args.only:
         jobs = [j for j in jobs if j["name"] in args.only]
     if args.dry_run:
@@ -289,7 +301,7 @@ def main() -> int:
         while True:
             todo = [j for j in jobs if not j["done"].exists()]
             if not todo and include_text:
-                text = matched_text_job(root, args.tokens)
+                text = matched_text_job(root, args.tokens, args.micro_batch, args.save_every)
                 jobs.append(text)
                 include_text = False
                 continue
@@ -307,7 +319,7 @@ def main() -> int:
                 log(root, f"{job['name']} exited without finishing; see logs/{job['name']}.log")
             else:
                 raise StopQueue(f"{job['name']} failed {RETRIES} times")
-            time.sleep(COOLDOWN_S)
+            time.sleep(args.cooldown)
     except StopQueue as e:
         log(root, f"STOPPED: {e}")
         return 2

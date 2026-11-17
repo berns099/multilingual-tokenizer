@@ -91,13 +91,20 @@ def build_provenance(args: Namespace, dev: torch.device) -> dict:
     return {
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "git": git_provenance(),
-        "environment": {
-            "python": platform.python_version(),
-            "torch": str(torch.__version__),
-            "transformers": version("transformers"),
-            "device": str(dev),
-        },
+        "environment": environment(dev),
         "inputs": inputs,
+    }
+
+
+def environment(dev: torch.device) -> dict:
+    """Software versions and hardware: timings are only comparable on one GPU model."""
+    dev = torch.device(dev)
+    return {
+        "python": platform.python_version(),
+        "torch": str(torch.__version__),
+        "transformers": version("transformers"),
+        "device": str(dev),
+        "gpu": torch.cuda.get_device_name(dev) if dev.type == "cuda" else None,
     }
 
 
@@ -149,12 +156,7 @@ def eval_provenance(dev: torch.device) -> dict:
     return {
         "evaluated_at_utc": datetime.now(timezone.utc).isoformat(),
         "git": git_provenance(),
-        "environment": {
-            "python": platform.python_version(),
-            "torch": str(torch.__version__),
-            "transformers": version("transformers"),
-            "device": str(dev),
-        },
+        "environment": environment(dev),
     }
 
 
@@ -267,6 +269,9 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     model.train()
     t0 = time.time()
     seen0 = rep["tokens_seen"]
+    # Training time accumulates across resumes (saved in each checkpoint), so a
+    # resumed run reports its whole cost, not just the last segment.
+    secs0 = rep.get("seconds", 0.0)
     for step in range(start, steps):
         if getattr(args, "order", "random") == "sequential":
             # Rows in corpus order: an arm that reads N bytes reads exactly the
@@ -292,6 +297,7 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
             print(f"step {step + 1}/{steps} loss {loss.item():.3f} {rate:,.0f} tok/s", flush=True)
         if args.save_every and (step + 1) % args.save_every == 0 and step + 1 < steps:
             tmp = ckpt_path.with_suffix(".tmp")
+            rep["seconds"] = secs0 + time.time() - t0
             torch.save(
                 {
                     "step": step + 1,
@@ -313,7 +319,7 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
         rep["bpb_eng_after"] = bits_per_byte(model, tok, eng)
     if snap is not None:
         rep["old_rows_unchanged"] = bool(torch.equal(params[0][:old_rows].detach(), snap))
-    rep["seconds"] = time.time() - t0
+    rep["seconds"] = secs0 + time.time() - t0  # training steps only, summed over resumes
     model.to(torch.bfloat16).save_pretrained(out)
     tok.save_pretrained(out)
     (out / "report.json").write_text(json.dumps(rep, indent=1))
