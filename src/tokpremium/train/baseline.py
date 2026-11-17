@@ -16,8 +16,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-import torch
-from transformers import AutoModelForCausalLM, PreTrainedTokenizerFast
+from transformers import PreTrainedTokenizerFast
 
 from . import common
 
@@ -30,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     tok = PreTrainedTokenizerFast.from_pretrained(args.model)
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float32).to(common.device())
+    model = common.load_fp32(args.model, common.device())
     for p in model.parameters():
         p.requires_grad_(args.trainable == "all")
     emb = model.get_input_embeddings().weight

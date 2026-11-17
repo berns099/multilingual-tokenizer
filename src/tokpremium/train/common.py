@@ -24,6 +24,20 @@ def device() -> torch.device:
     return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
 
+def load_fp32(path: str, dev: torch.device):
+    """Load a causal LM for training in float32 on `dev`, with a small RAM peak.
+
+    Loads the weights in their stored dtype (bf16 for Qwen and for our saved
+    checkpoints), moves them to the device, and only then upcasts. bf16 -> fp32
+    is exact, so the result is bit-identical to from_pretrained(dtype=float32),
+    but host RAM peaks at ~1 GiB instead of ~2.4 GiB (measured on Windows, where
+    the freed host copy is not handed back to other programs).
+    """
+    from transformers import AutoModelForCausalLM
+
+    return AutoModelForCausalLM.from_pretrained(path, dtype="auto").to(dev).float()
+
+
 def read_lines(path: str | Path) -> list[str]:
     return [normalize(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 

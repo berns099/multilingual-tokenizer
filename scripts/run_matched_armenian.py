@@ -21,7 +21,7 @@ Laptop guards (src/tokpremium/train/guard.py). Nothing changes system settings:
   * waits for mains power before starting; on battery, freezes the job in place
     (no progress lost) and lets the laptop sleep normally until it is plugged in
   * GPU at or above 87 C: freezes the job until it cools to 70 C
-  * waits for 4.5 GiB of free RAM before starting a job (close other apps);
+  * waits for 5.5 GiB of free RAM before starting a job (close other apps);
     stops the queue if free RAM falls under 0.5 GiB, rather than thrash
   * stops if the checkpoint disk would drop under 3 GiB free
   * keeps the laptop awake only while a job is running; cools down between jobs
@@ -50,7 +50,10 @@ TOKENS = 2e6
 LRS = ("1e-3", "1e-4")
 DATA = REPO / "data" / "train" / LANG
 
-MIN_RAM_START, MIN_RAM_RUN = 4.5, 0.5  # GiB
+# Measured 2026-11-16: loading takes ~1.6 GiB of RAM, then fp32 training needs
+# ~4.6+ GiB of GPU memory on a ~3.2 GiB card, and Windows spills the rest into
+# system RAM (~2.5 GiB more). 5.5 GiB free at the start leaves a margin.
+MIN_RAM_START, MIN_RAM_RUN = 5.5, 0.5  # GiB
 MIN_DISK_START, MIN_DISK_RUN = 8.0, 3.0  # GiB
 HOT_C, COOL_C, START_C = 87, 70, 60
 POLL_S, COOLDOWN_S, RETRIES = 15, 120, 3
