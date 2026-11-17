@@ -87,6 +87,63 @@ def build_provenance(args: Namespace, dev: torch.device) -> dict:
     }
 
 
+CHECKPOINT_FILES = ("model.safetensors", "config.json", "tokenizer.json")
+
+
+def checkpoint_identity(path: str) -> dict:
+    """Pin down exactly which model an evaluation scored.
+
+    A local checkpoint is identified by the sha256 of its weights, config and
+    tokenizer, plus the provenance of the training run that wrote it (its
+    report.json). A hub id is identified by the cached snapshot's commit, plus
+    the same file hashes. The weight hash is what ties a number in a results
+    file to one set of weights, even if a directory is later overwritten.
+    """
+    local = Path(path)
+    ident: dict = {"spec": path}
+    if not local.is_dir():
+        try:
+            from huggingface_hub import snapshot_download
+
+            local = Path(snapshot_download(path, local_files_only=True))
+            ident["hub_revision"] = local.name
+        except Exception as exc:  # not cached, or not a hub id
+            ident["error"] = f"could not resolve {path!r}: {exc}"
+            return ident
+    else:
+        ident["path"] = local.resolve().as_posix()
+    ident["files"] = {
+        name: {k: v for k, v in file_fingerprint(local / name).items() if k != "path"}
+        for name in CHECKPOINT_FILES
+        if (local / name).exists()
+    }
+    report = local / "report.json"
+    if report.exists():
+        import json
+
+        rep = json.loads(report.read_text(encoding="utf-8"))
+        ident["training_report"] = {
+            "sha256": file_fingerprint(report)["sha256"],
+            "args": rep.get("args"),
+            "provenance": rep.get("provenance"),
+        }
+    return ident
+
+
+def eval_provenance(dev: torch.device) -> dict:
+    """Code and runtime of an evaluation run (the counterpart of build_provenance)."""
+    return {
+        "evaluated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "git": git_provenance(),
+        "environment": {
+            "python": platform.python_version(),
+            "torch": str(torch.__version__),
+            "transformers": version("transformers"),
+            "device": str(dev),
+        },
+    }
+
+
 def pack(tok, texts: list[str], seq_len: int) -> torch.Tensor:
     """Concatenate docs with EOT between, cut into [N, seq_len] rows.
 

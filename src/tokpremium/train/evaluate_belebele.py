@@ -285,6 +285,7 @@ def main(argv: list[str] | None = None) -> int:
             for key, value in results[name].items()
             if key != "examples"
         }
+        results[name]["checkpoint"] = common.checkpoint_identity(path)
         print(name, summary, flush=True)
 
         del model
@@ -297,6 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         "chance_accuracy": 0.25,
         "primary_metric": "accuracy_sum_logprob",
         "models": results,
+        "provenance": common.eval_provenance(dev),
     }
 
     out = Path(

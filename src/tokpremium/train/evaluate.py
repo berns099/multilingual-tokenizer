@@ -101,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
 
     results = {}
     dev = common.device()
+    evaluated_with = common.eval_provenance(dev)
 
     for spec in args.models:
         if "=" not in spec:
@@ -163,12 +164,14 @@ def main(argv: list[str] | None = None) -> int:
             row[f"n_prompts_{key}"] = len(reps)
 
         row["generations"] = gens
+        row["checkpoint"] = common.checkpoint_identity(path)
+        row["evaluated_with"] = evaluated_with
         results[name] = row
 
         printable = {
             key: round(value, 4) if isinstance(value, float) else value
             for key, value in row.items()
-            if key != "generations"
+            if key not in ("generations", "checkpoint", "evaluated_with")
         }
         print(name, printable, flush=True)
 

@@ -206,6 +206,7 @@ def main(argv: list[str] | None = None) -> int:
             warmup=args.warmup,
             repeats=args.repeats,
         )
+        results[name]["checkpoint"] = common.checkpoint_identity(path)
 
         del model
         if dev.type == "mps":
@@ -238,6 +239,7 @@ def main(argv: list[str] | None = None) -> int:
         },
         "models": results,
         "comparisons": comparisons,
+        "provenance": common.eval_provenance(dev),
     }
 
     out = Path(

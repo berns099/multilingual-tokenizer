@@ -7,6 +7,36 @@ torch = pytest.importorskip("torch")
 from tokpremium.train import common  # noqa: E402
 
 
+def test_checkpoint_identity_pins_weights_and_training_run(tmp_path):
+    import json
+
+    from tokpremium.train.common import checkpoint_identity
+
+    (tmp_path / "model.safetensors").write_bytes(b"weights-v1")
+    (tmp_path / "config.json").write_text("{}")
+    (tmp_path / "report.json").write_text(
+        json.dumps({"args": {"lr": 1e-3}, "provenance": {"git": {"commit": "abc"}}})
+    )
+    first = checkpoint_identity(str(tmp_path))
+    assert first["files"]["model.safetensors"]["bytes"] == len(b"weights-v1")
+    assert first["training_report"]["args"] == {"lr": 1e-3}
+    assert first["training_report"]["provenance"]["git"]["commit"] == "abc"
+
+    (tmp_path / "model.safetensors").write_bytes(b"weights-v2")
+    second = checkpoint_identity(str(tmp_path))
+    assert (
+        first["files"]["model.safetensors"]["sha256"]
+        != second["files"]["model.safetensors"]["sha256"]
+    ), "overwritten weights must be distinguishable"
+
+
+def test_checkpoint_identity_reports_unresolvable_spec():
+    from tokpremium.train.common import checkpoint_identity
+
+    ident = checkpoint_identity("no-such-org/no-such-model")
+    assert "error" in ident and "files" not in ident
+
+
 def test_old_rows_stay_bit_identical_under_adamw():
     emb = torch.nn.Parameter(torch.randn(8, 4))
     before = emb.detach().clone()
