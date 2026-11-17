@@ -155,7 +155,7 @@ def matched_text_job(root: Path, tokens: float) -> dict:
     return {"name": name, "done": ck / name / "report.json", "cmd": cmd}
 
 
-def preflight(root: Path) -> None:
+def preflight(root: Path, min_ram: float = MIN_RAM_START) -> None:
     """Block until it is safe to start a job; raise StopQueue if it never will be."""
     waited = None
     while True:
@@ -163,8 +163,8 @@ def preflight(root: Path) -> None:
         if guard.on_ac_power() is False:
             problems.append("on battery: plug the laptop in")
         ram = guard.available_ram_gib()
-        if ram is not None and ram < MIN_RAM_START:
-            problems.append(f"free RAM {ram:.1f} GiB < {MIN_RAM_START}: close browsers/other apps")
+        if ram is not None and ram < min_ram:
+            problems.append(f"free RAM {ram:.1f} GiB < {min_ram}: close browsers/other apps")
         temp = guard.gpu_temp_c()
         if temp is not None and temp > START_C:
             problems.append(f"GPU {temp} C > {START_C} C: cooling down")
@@ -249,6 +249,12 @@ def main() -> int:
     )
     ap.add_argument("--tokens", type=float, default=TOKENS, help="override only for smoke tests")
     ap.add_argument("--only", nargs="*", help="run just these job names")
+    ap.add_argument(
+        "--min-ram",
+        type=float,
+        default=MIN_RAM_START,
+        help="GiB of free RAM required before a job starts",
+    )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument(
         "--allow-dirty",
@@ -288,7 +294,7 @@ def main() -> int:
                 break
             job = todo[0]
             for attempt in range(1, RETRIES + 1):
-                preflight(root)
+                preflight(root, args.min_ram)
                 log(root, f"start {job['name']} (attempt {attempt})")
                 t0 = time.time()
                 run_job(root, job)
