@@ -81,3 +81,19 @@ def test_summary_marks_each_arm_at_its_best_heldout_rate(tmp_path):
     assert rows["hye_base_emb_lr1e-4"]["train_hours"] == 1.0
     assert (results / "training_summary.csv").exists()
     assert len(list((results / "reports").glob("*.json"))) == 7
+
+
+def test_heat_guard_off_starts_a_job_on_a_warm_datacenter_gpu(tmp_path, monkeypatch):
+    q = colab.queue
+    (tmp_path / "logs").mkdir()
+    monkeypatch.setattr(q.guard, "gpu_temp_c", lambda: 75)  # a Colab T4 at idle
+    monkeypatch.setattr(q.guard, "on_ac_power", lambda: None)
+    monkeypatch.setattr(q.guard, "available_ram_gib", lambda: None)
+    monkeypatch.setattr(q.time, "sleep", lambda s: (_ for _ in ()).throw(TimeoutError))
+
+    q.preflight(tmp_path, heat_guard=False)  # returns at once
+    try:
+        q.preflight(tmp_path)  # laptop default: waits for 60 C
+        raise AssertionError("expected the laptop heat check to wait")
+    except TimeoutError:
+        pass

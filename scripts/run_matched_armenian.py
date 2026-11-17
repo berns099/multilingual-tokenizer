@@ -160,7 +160,7 @@ def matched_text_job(root: Path, tokens: float, micro: int = 1, save_every: int 
     return {"name": name, "done": ck / name / "report.json", "cmd": cmd}
 
 
-def preflight(root: Path, min_ram: float = MIN_RAM_START) -> None:
+def preflight(root: Path, min_ram: float = MIN_RAM_START, heat_guard: bool = True) -> None:
     """Block until it is safe to start a job; raise StopQueue if it never will be."""
     waited = None
     while True:
@@ -170,7 +170,7 @@ def preflight(root: Path, min_ram: float = MIN_RAM_START) -> None:
         ram = guard.available_ram_gib()
         if ram is not None and ram < min_ram:
             problems.append(f"free RAM {ram:.1f} GiB < {min_ram}: close browsers/other apps")
-        temp = guard.gpu_temp_c()
+        temp = guard.gpu_temp_c() if heat_guard else None
         if temp is not None and temp > START_C:
             problems.append(f"GPU {temp} C > {START_C} C: cooling down")
         disk = guard.free_disk_gib(root)
@@ -186,7 +186,7 @@ def preflight(root: Path, min_ram: float = MIN_RAM_START) -> None:
         time.sleep(60)
 
 
-def run_job(root: Path, job: dict) -> None:
+def run_job(root: Path, job: dict, heat_guard: bool = True) -> None:
     logf = (root / "logs" / f"{job['name']}.log").open("a", encoding="utf-8")
     flags = subprocess.BELOW_NORMAL_PRIORITY_CLASS if guard.IS_WINDOWS else 0
     proc = subprocess.Popen(
@@ -211,7 +211,7 @@ def run_job(root: Path, job: dict) -> None:
             if disk < MIN_DISK_RUN:
                 guard.kill_tree(proc.pid)
                 raise StopQueue(f"disk fell to {disk:.1f} GiB free; stopped {job['name']}")
-            ac, temp = guard.on_ac_power(), guard.gpu_temp_c()
+            ac, temp = guard.on_ac_power(), guard.gpu_temp_c() if heat_guard else None
             if frozen is None:
                 if ac is False:
                     frozen = "battery"
@@ -270,6 +270,12 @@ def main() -> int:
     ap.add_argument(
         "--cooldown", type=float, default=COOLDOWN_S, help="seconds to rest the GPU between jobs"
     )
+    ap.add_argument(
+        "--no-heat-guard",
+        action="store_true",
+        help="skip the GPU temperature checks (datacenter GPUs such as Colab's T4 idle above "
+        "the laptop's 60 C start limit and throttle themselves)",
+    )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument(
         "--allow-dirty",
@@ -309,10 +315,11 @@ def main() -> int:
                 break
             job = todo[0]
             for attempt in range(1, RETRIES + 1):
-                preflight(root, args.min_ram)
+                heat_guard = not args.no_heat_guard
+                preflight(root, args.min_ram, heat_guard)
                 log(root, f"start {job['name']} (attempt {attempt})")
                 t0 = time.time()
-                run_job(root, job)
+                run_job(root, job, heat_guard)
                 if job["done"].exists():
                     log(root, f"done  {job['name']} in {(time.time() - t0) / 3600:.2f} h")
                     break

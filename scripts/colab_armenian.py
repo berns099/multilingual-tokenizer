@@ -98,6 +98,7 @@ def run_queue(args, local: Path, extra: list[str], log: Path) -> None:
         str(args.save_every),
         "--cooldown",
         "0",
+        "--no-heat-guard",  # Colab's T4s idle above the laptop's 60 C start limit
         *extra,
     ]
     proc = subprocess.Popen(cmd, cwd=REPO, env=_env())
