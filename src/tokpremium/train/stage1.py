@@ -23,6 +23,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--first-new", type=int, default=151669, help="first appended id")
+    ap.add_argument(
+        "--trainable", choices=["new", "emb"], default="new",
+        help="new: only appended rows move (original stage 1); emb: the whole embedding "
+             "matrix moves, the same trainables as `baseline --trainable emb`",
+    )
     common.add_common_args(ap)
     args = ap.parse_args(argv)
 
@@ -33,8 +38,11 @@ def main(argv: list[str] | None = None) -> int:
         p.requires_grad_(False)
     emb = model.get_input_embeddings().weight
     emb.requires_grad_(True)
-    common.freeze_old_rows(emb, args.first_new)
-    common.run_training(model, tok, args, [emb], old_rows=args.first_new)
+    if args.trainable == "new":
+        common.freeze_old_rows(emb, args.first_new)
+        common.run_training(model, tok, args, [emb], old_rows=args.first_new)
+    else:
+        common.run_training(model, tok, args, [emb])
     return 0
 
 

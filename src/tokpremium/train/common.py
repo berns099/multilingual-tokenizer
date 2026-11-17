@@ -13,6 +13,8 @@ EOT = 151643  # <|endoftext|>, Qwen's document separator; used as context-start
 
 
 def device() -> torch.device:
+    if torch.cuda.is_available():
+        return torch.device("cuda")
     return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
 
@@ -98,7 +100,13 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     n_tok_corpus = sum(len(x) for x in tok(texts, add_special_tokens=False)["input_ids"])
     bytes_per_tok = tot_bytes / n_tok_corpus
     steps = int(args.tokens // (args.batch * args.seq_len))
-    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
+    # Gradient accumulation: the optimizer still steps once per `batch` rows, so
+    # step count, LR schedule and tokens per step are unchanged; only peak memory
+    # drops. Older runs and tests carry no micro_batch, which means "whole batch".
+    micro = getattr(args, "micro_batch", None) or args.batch
+    if args.batch % micro:
+        raise ValueError(f"--batch {args.batch} is not a multiple of --micro-batch {micro}")
+    opt =torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 20) * max(0.05, 1 - s / max(steps, 1))
     )
@@ -120,10 +128,21 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     t0 = time.time()
     seen0 = rep["tokens_seen"]
     for step in range(start, steps):
-        i = (step * args.batch) % max(len(data) - args.batch, 1)
-        batch = data[perm[i : i + args.batch]].to(dev)
-        loss = model(batch, labels=batch).loss
-        loss.backward()
+        if getattr(args, "order", "random") == "sequential":
+            # Rows in corpus order: an arm that reads N bytes reads exactly the
+            # first N bytes of the training file, whatever its tokenizer.
+            batch = data[torch.arange(step * args.batch, (step + 1) * args.batch) % len(data)]
+        else:
+            i = (step * args.batch) % max(len(data) - args.batch, 1)
+            batch = data[perm[i : i + args.batch]]
+        # Every row has seq_len - 1 targets, so the mean over equal-sized chunks,
+        # each weighted by its share of rows, equals the whole-batch mean loss.
+        loss = 0.0
+        for chunk in batch.split(micro):
+            chunk = chunk.to(dev)
+            part = model(chunk, labels=chunk).loss * (len(chunk) / len(batch))
+            part.backward()
+            loss += part.detach()
         opt.step()
         sched.step()
         opt.zero_grad(set_to_none=True)
@@ -148,6 +167,7 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
 
     rep["bytes_seen"] = int(rep["tokens_seen"] * bytes_per_tok)
     rep["train_bytes_per_token"] = bytes_per_tok
+    rep["epochs"] = rep["tokens_seen"] / data.numel()  # > 1 means text was repeated
     rep["bpb_tel_after"] = bits_per_byte(model, tok, held)
     if eng:
         rep["bpb_eng_after"] = bits_per_byte(model, tok, eng)
@@ -170,6 +190,15 @@ def add_common_args(ap) -> None:
     ap.add_argument("--tokens", type=float, default=2e6, help="training token budget (compute)")
     ap.add_argument("--seq-len", type=int, default=256)
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument(
+        "--micro-batch", type=int, default=None,
+        help="rows per forward pass; must divide --batch (default: all of it)",
+    )
+    ap.add_argument(
+        "--order", choices=["random", "sequential"], default="random",
+        help="random: shuffled rows (original runs); sequential: corpus order, so arms "
+             "with different tokenizers read the same documents in the same order",
+    )
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--eval-docs", type=int, default=100)
     ap.add_argument("--seed", type=int, default=0)
