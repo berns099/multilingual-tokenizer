@@ -146,13 +146,26 @@ def best(ck: Path, prefix: str) -> tuple[str, dict]:
     return lr, reps[lr]
 
 
-def matched_text_job(root: Path, tokens: float, micro: int = 1, save_every: int = 50) -> dict:
+def text_job_name(lr: str) -> str:
+    return f"hye_base_emb_lr{lr}_text"
+
+
+def matched_text_job(
+    root: Path, tokens: float, micro: int = 1, save_every: int = 50, lr: str | None = None
+) -> dict:
+    """The baseline given enough tokens to read the text the best stage1_new arm read.
+
+    lr=None is the pre-registered choice: the baseline's best held-out rate. Any
+    other rate in LRS is an extra, reported alongside (at 1e-3 the whole-matrix
+    runs lose English, so a 1e-4 matched-text run shows the English-safe case).
+    """
     ck = root / "checkpoints"
     _, s1 = best(ck, "hye_stage1_new")
-    lr, base = best(ck, "hye_base_emb")
-    text_tokens = round(s1["bytes_seen"] / base["train_bytes_per_token"])
+    best_lr, base = best(ck, "hye_base_emb")
+    lr = lr or best_lr
+    text_tokens = round(s1["bytes_seen"] / base["train_bytes_per_token"])  # same at every lr
     job = plan(root, tokens, micro, save_every)[-1]  # a baseline job; swap name, lr, out, budget
-    name = f"hye_base_emb_lr{lr}_text"
+    name = text_job_name(lr)
     cmd = list(job["cmd"])
     cmd[cmd.index("--lr") + 1] = lr
     cmd[cmd.index("--out") + 1] = str(ck / name)
@@ -287,8 +300,12 @@ def main() -> int:
     root = Path(args.root)
     (root / "logs").mkdir(parents=True, exist_ok=True)
     jobs = plan(root, args.tokens, args.micro_batch, args.save_every)
+    # Matched-text runs are planned once the arms they depend on have finished:
+    # by default the pre-registered one (None = best rate); with --only, the ones named.
+    text_lrs: list[str | None] = [None]
     if args.only:
         jobs = [j for j in jobs if j["name"] in args.only]
+        text_lrs = [lr for lr in LRS if text_job_name(lr) in args.only]
     if args.dry_run:
         for j in jobs:
             state = "done" if j["done"].exists() else "todo"
@@ -303,13 +320,13 @@ def main() -> int:
         return 1
 
     try:
-        include_text = not args.only
         while True:
             todo = [j for j in jobs if not j["done"].exists()]
-            if not todo and include_text:
-                text = matched_text_job(root, args.tokens, args.micro_batch, args.save_every)
-                jobs.append(text)
-                include_text = False
+            if not todo and text_lrs:
+                lr = text_lrs.pop(0)
+                jobs.append(
+                    matched_text_job(root, args.tokens, args.micro_batch, args.save_every, lr)
+                )
                 continue
             if not todo:
                 break

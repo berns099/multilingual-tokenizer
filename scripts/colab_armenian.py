@@ -17,11 +17,17 @@ Where things live:
     never looks finished. On a new session, finished runs are restored from
     Drive and skipped; only the run that was in progress starts over.
   * <drive>/results gets everything needed for the write-up: one report.json per
-    arm, training_summary.csv, the three evaluation JSONs, and the logs.
+    run, training_summary.csv, flores/<model>.json and belebele/<model>.json (one
+    file per model, saved as each finishes), inference_benchmark.json, and logs.
 
-Evaluation follows the pre-registered rule: each arm is evaluated at the
-learning rate with the lowest held-out Armenian bits/byte, never chosen by
-FLORES or Belebele. All models are timed in one benchmark call, on one GPU.
+Order: the six arms, the pre-registered matched-text run (the baseline's best
+held-out rate), evaluation of stock + every run, then an extra matched-text run
+at the other rate and its evaluation. Every run is evaluated, because at 1e-3
+the whole-matrix arms gain the most Armenian but lose English; the
+pre-registered choice (best held-out Armenian bits/byte, never FLORES or
+Belebele) is flagged in training_summary.csv. All models are timed in one
+benchmark call; the extra run, added later, keeps the stock tokenizer and
+architecture, so its speed is the stock model's.
 """
 
 from __future__ import annotations
@@ -169,39 +175,61 @@ def summarize(local_ck: Path, results: Path) -> list[dict]:
     return rows
 
 
+def eval_models(local_ck: Path) -> list[tuple[str, str]]:
+    """Stock plus every finished run, the 1e-3 runs first so the main results land first.
+
+    Every run is evaluated, not only each arm's best held-out rate: at 1e-3 the
+    whole-matrix arms win on Armenian but lose English, so the report shows the
+    full trade-off; the pre-registered choice is still flagged in training_summary.csv.
+    """
+    runs = [d for d in local_ck.iterdir() if (d / "report.json").exists()]
+    runs.sort(key=lambda d: ("lr1e-3" not in d.name, d.name))
+    return [("stock", "Qwen/Qwen3-0.6B")] + [(d.name, str(d)) for d in runs]
+
+
 def evaluate(local_ck: Path, results: Path, smoke: bool) -> int:
-    specs = ["stock=Qwen/Qwen3-0.6B"]
-    for prefix in ARMS:
-        lr = queue.best(local_ck, prefix)[0]
-        specs.append(f"{prefix.removeprefix('hye_')}={local_ck / f'{prefix}_lr{lr}'}")
-    text = sorted(local_ck.glob("hye_base_emb_lr*_text"))
-    specs += [f"base_emb_text={d}" for d in text if finished(d)]
-    print("evaluating:", *specs, sep="\n  ")
-    jobs = [
-        (
-            "tokpremium.train.evaluate",
-            "eval_flores_dev.json",
-            ["--n-prompts", "1" if smoke else "5"],
-        ),
-        ("tokpremium.train.evaluate_belebele", "belebele.json", ["--limit", "20"] if smoke else []),
-        (
-            "tokpremium.train.benchmark_inference",
-            "inference_benchmark.json",
-            ["--max-sentences", "5", "--warmup", "1", "--repeats", "2"] if smoke else [],
-        ),
+    """FLORES + Belebele one model at a time, each saved to Drive as soon as it is done,
+    so a disconnect loses at most one model; then one benchmark call over all models
+    (timings are only comparable when measured together)."""
+    models = eval_models(local_ck)
+    print("evaluating:", *(f"{n}={p}" for n, p in models), sep="\n  ")
+    per_model = [
+        ("tokpremium.train.evaluate", "flores", ["--n-prompts", "1" if smoke else "5"]),
+        ("tokpremium.train.evaluate_belebele", "belebele", ["--limit", "20"] if smoke else []),
     ]
+    tmp = Path(tempfile.gettempdir()) / "eval.json"
     failed = 0
-    for module, name, extra in jobs:
-        out = results / name
-        if out.exists():
-            print(f"{name} already on Drive; delete it to rerun", flush=True)
-            continue
-        tmp = Path(tempfile.gettempdir()) / name
-        rc = run_module(module, ["--lang", queue.LANG, "--out", str(tmp), *extra, *specs])
+    for module, kind, extra in per_model:
+        (results / kind).mkdir(parents=True, exist_ok=True)
+        for name, path in models:
+            out = results / kind / f"{name}.json"
+            if out.exists():
+                continue
+            tmp.unlink(missing_ok=True)
+            rc = run_module(
+                module, ["--lang", queue.LANG, "--out", str(tmp), *extra, f"{name}={path}"]
+            )
+            if rc == 0 and tmp.exists():
+                shutil.copyfile(tmp, out)
+            else:
+                print(f"!! {module} failed on {name} (exit {rc})", flush=True)
+                failed += 1
+
+    out = results / "inference_benchmark.json"
+    if out.exists():
+        print("inference_benchmark.json already on Drive; delete it to re-time", flush=True)
+    else:
+        tmp.unlink(missing_ok=True)
+        extra = ["--max-sentences", "5", "--warmup", "1", "--repeats", "2"] if smoke else []
+        specs = [f"{n}={p}" for n, p in models]
+        rc = run_module(
+            "tokpremium.train.benchmark_inference",
+            ["--lang", queue.LANG, "--out", str(tmp), *extra, *specs],
+        )
         if rc == 0 and tmp.exists():
             shutil.copyfile(tmp, out)
         else:
-            print(f"!! {module} failed (exit {rc})", flush=True)
+            print(f"!! benchmark failed (exit {rc})", flush=True)
             failed += 1
     return failed
 
@@ -221,6 +249,11 @@ def main() -> int:
         help="tiny end-to-end check (~15 min); only its results go to <drive>/smoke",
     )
     ap.add_argument("--no-eval", action="store_true")
+    ap.add_argument(
+        "--no-extra-text",
+        action="store_true",
+        help="skip the extra matched-text run at the other learning rate",
+    )
     args = ap.parse_args()
 
     import torch
@@ -241,7 +274,7 @@ def main() -> int:
     if not args.smoke:
         restore(drive_ck, local_ck)
         todo = [j for j in jobs if not finished(drive_ck / j["name"])]
-        need = (len(todo) + 1) * CKPT_GB  # + 1: the matched-text run
+        need = (len(todo) + 2) * CKPT_GB  # + 2: the matched-text runs
         free = shutil.disk_usage(drive).free / GB
         print(f"{len(jobs) - len(todo)} of {len(jobs)} runs on Drive; Drive has {free:.1f} GB free")
         if free < need:
@@ -265,24 +298,41 @@ def main() -> int:
                 return 2
         save(job)
 
-    text = queue.matched_text_job(local, args.tokens, args.micro_batch, args.save_every)
-    if not text["done"].exists():
-        print(f"== {text['name']} (matched text)", flush=True)
-        run_queue(args, local, [], local / "logs" / f"{text['name']}.log")
+    def train_text(lr: str | None) -> bool:
+        text = queue.matched_text_job(local, args.tokens, args.micro_batch, args.save_every, lr)
         if not text["done"].exists():
-            print(f"!! {text['name']} did not finish; rerun to resume.")
+            print(f"== {text['name']} (matched text)", flush=True)
+            run_queue(args, local, ["--only", text["name"]], local / "logs" / f"{text['name']}.log")
             shutil.copytree(local / "logs", results / "logs", dirs_exist_ok=True)
-            return 2
-    save(text)
-    shutil.copytree(local / "logs", results / "logs", dirs_exist_ok=True)
-    print(f"training done ({(time.time() - t0) / 3600:.2f} h this session)\n", flush=True)
+            if not text["done"].exists():
+                print(f"!! {text['name']} did not finish; rerun to resume.")
+                return False
+        save(text)
+        return True
 
-    summarize(local_ck, results)
-    if args.no_eval:
+    def report() -> int:
+        summarize(local_ck, results)
+        if args.no_eval:
+            return 0
+        failed = evaluate(local_ck, results, args.smoke)
+        print(f"\nresults in {results}" + (f" ({failed} evaluation(s) failed)" if failed else ""))
+        return failed
+
+    # 1. the pre-registered matched-text run, then evaluate everything trained so far
+    if not train_text(None):
+        return 2
+    print(f"training done ({(time.time() - t0) / 3600:.2f} h this session)\n", flush=True)
+    if report():
+        return 1
+
+    # 2. extra: matched text at the other rate(s), then evaluate the new model(s) only
+    if args.no_extra_text:
         return 0
-    failed = evaluate(local_ck, results, args.smoke)
-    print(f"\nresults in {results}" + (f" ({failed} evaluation(s) failed)" if failed else ""))
-    return 1 if failed else 0
+    best_lr = queue.best(local_ck, "hye_base_emb")[0]
+    for lr in (lr for lr in queue.LRS if lr != best_lr):
+        if not train_text(lr):
+            return 2
+    return 1 if report() else 0
 
 
 if __name__ == "__main__":

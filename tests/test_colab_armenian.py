@@ -97,3 +97,56 @@ def test_heat_guard_off_starts_a_job_on_a_warm_datacenter_gpu(tmp_path, monkeypa
         raise AssertionError("expected the laptop heat check to wait")
     except TimeoutError:
         pass
+
+
+def _six_arms(ck: Path) -> None:
+    for prefix, b_per_tok in (
+        ("hye_stage1_new", 6.4),
+        ("hye_stage1_emb", 6.4),
+        ("hye_base_emb", 1.9),
+    ):
+        for lr, bpb in (("1e-3", 1.1), ("1e-4", 1.2)):
+            _finished_run(ck / f"{prefix}_lr{lr}", lr, bpb)
+            rep = json.loads((ck / f"{prefix}_lr{lr}" / "report.json").read_text())
+            rep["train_bytes_per_token"] = b_per_tok
+            rep["bytes_seen"] = 12_800_000 if "stage1" in prefix else 3_800_000
+            (ck / f"{prefix}_lr{lr}" / "report.json").write_text(json.dumps(rep))
+
+
+def test_matched_text_job_defaults_to_best_rate_and_accepts_another(tmp_path):
+    q = colab.queue
+    _six_arms(tmp_path / "checkpoints")
+
+    pre = q.matched_text_job(tmp_path, 2e6)
+    extra = q.matched_text_job(tmp_path, 2e6, lr="1e-4")
+
+    assert pre["name"] == "hye_base_emb_lr1e-3_text"
+    assert extra["name"] == "hye_base_emb_lr1e-4_text"
+    budget = [j["cmd"][j["cmd"].index("--tokens") + 1] for j in (pre, extra)]
+    assert budget[0] == budget[1] == str(round(12_800_000 / 1.9)), "same text at every rate"
+    assert extra["cmd"][extra["cmd"].index("--lr") + 1] == "1e-4"
+
+
+def test_evaluation_saves_each_model_and_skips_finished_ones(tmp_path, monkeypatch):
+    ck, results = tmp_path / "ck", tmp_path / "results"
+    _six_arms(ck)
+    (ck / "hye_Armn_4096_meaninit").mkdir()  # starting point: not evaluated
+    calls = []
+
+    def fake(module, argv):
+        calls.append((module.rsplit(".", 1)[-1], [a.split("=")[0] for a in argv if "=" in a]))
+        Path(argv[argv.index("--out") + 1]).write_text("{}")
+        return 0
+
+    monkeypatch.setattr(colab, "run_module", fake)
+
+    names = [n for n, _ in colab.eval_models(ck)]
+    assert names[0] == "stock" and all("lr1e-3" in n for n in names[1:4])
+    assert colab.evaluate(ck, results, smoke=False) == 0
+    assert len(list((results / "belebele").glob("*.json"))) == 7
+    assert calls[-1][0] == "benchmark_inference" and len(calls[-1][1]) == 7
+
+    (results / "belebele" / "hye_base_emb_lr1e-4.json").unlink()  # e.g. cut off mid-run
+    calls.clear()
+    assert colab.evaluate(ck, results, smoke=False) == 0
+    assert calls == [("evaluate_belebele", ["hye_base_emb_lr1e-4"])]
