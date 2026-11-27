@@ -150,3 +150,26 @@ def test_evaluation_saves_each_model_and_skips_finished_ones(tmp_path, monkeypat
     calls.clear()
     assert colab.evaluate(ck, results, smoke=False) == 0
     assert calls == [("evaluate_belebele", ["hye_base_emb_lr1e-4"])]
+
+
+def test_heat_guard_flag_reaches_the_runner(tmp_path, monkeypatch):
+    seen = []
+
+    class Done:
+        def __init__(self, cmd, **kw):
+            seen.append((cmd, kw["env"]))
+
+        def wait(self, timeout=None):
+            return 0
+
+    monkeypatch.setattr(colab.subprocess, "Popen", Done)
+    for heat_guard in (False, True):
+        args = colab.argparse.Namespace(
+            tokens=2e6, micro_batch=4, save_every=100, heat_guard=heat_guard
+        )
+        colab.run_queue(args, tmp_path, [], tmp_path / "x.log")
+
+    (colab_cmd, env), (desktop_cmd, _) = seen
+    assert "--no-heat-guard" in colab_cmd, "Colab default: T4s idle warm"
+    assert "--no-heat-guard" not in desktop_cmd
+    assert env["PYTHONUTF8"] == "1"

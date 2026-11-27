@@ -3,6 +3,11 @@
     python scripts/colab_armenian.py --drive /content/drive/MyDrive/colab_armenian --smoke
     python scripts/colab_armenian.py --drive /content/drive/MyDrive/colab_armenian
 
+Also runs on a Windows desktop GPU: point --drive at the folder that should
+receive results (e.g. an external SSD) and --local at a fast internal disk, and
+pass --heat-guard (a desktop card idles cool, so the laptop temperature checks
+apply). The whole session keeps Windows awake, evaluation included.
+
 Same jobs, data and arguments as scripts/run_matched_armenian.py (which this
 drives one job at a time), with Colab settings: micro-batch 4 (fits a 16 GB T4;
 gradient accumulation does not change the math) and a resume point every 100
@@ -85,9 +90,10 @@ def last_step(log: Path) -> str | None:
 
 
 def _env() -> dict:
-    """Children import tokpremium from this checkout (no pip install -e needed)."""
+    """Children import tokpremium from this checkout (no pip install -e needed) and
+    print UTF-8, so Armenian generations can't crash on a Windows console."""
     path = os.pathsep.join(p for p in (str(REPO / "src"), os.environ.get("PYTHONPATH")) if p)
-    return {**os.environ, "PYTHONPATH": path}
+    return {**os.environ, "PYTHONPATH": path, "PYTHONUTF8": "1"}
 
 
 def run_queue(args, local: Path, extra: list[str], log: Path) -> None:
@@ -104,7 +110,8 @@ def run_queue(args, local: Path, extra: list[str], log: Path) -> None:
         str(args.save_every),
         "--cooldown",
         "0",
-        "--no-heat-guard",  # Colab's T4s idle above the laptop's 60 C start limit
+        # Colab's T4s idle above the laptop's 60 C start limit; a desktop card does not
+        *([] if args.heat_guard else ["--no-heat-guard"]),
         *extra,
     ]
     proc = subprocess.Popen(cmd, cwd=REPO, env=_env())
@@ -254,6 +261,11 @@ def main() -> int:
         action="store_true",
         help="skip the extra matched-text run at the other learning rate",
     )
+    ap.add_argument(
+        "--heat-guard",
+        action="store_true",
+        help="keep the GPU temperature checks (start under 60 C, pause at 87 C): desktop GPUs",
+    )
     args = ap.parse_args()
 
     import torch
@@ -336,4 +348,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    with queue.guard.awake():  # Windows: no sleep mid-run, evaluation included (no-op elsewhere)
+        sys.exit(main())
