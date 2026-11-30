@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import math
 import platform
+import random
 import subprocess
 from argparse import Namespace
 from datetime import datetime, timezone
@@ -19,9 +20,22 @@ EOT = 151643  # <|endoftext|>, Qwen's document separator; used as context-start
 
 
 def device() -> torch.device:
+    """Pick the accelerator, preferring CUDA.
+
+    This previously returned mps-or-cpu, which is correct on a MacBook and
+    silently wrong on a cluster: every CARC run allocated a GPU, left it idle,
+    and trained a 0.6B model on the CPU. That is why jobs hit their walltime,
+    and why the host ran out of memory holding parameters, gradients and two
+    AdamW moments (around 10 GB at float32) that belonged on the device.
+
+    Brian's provenance block is what surfaced it, by recording "device": "cpu"
+    in a run that had just printed the name of an A40.
+    """
     if torch.cuda.is_available():
         return torch.device("cuda")
-    return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
 
 
 def load_fp32(path: str, dev: torch.device):
@@ -85,7 +99,7 @@ def build_provenance(args: Namespace, dev: torch.device) -> dict:
     """Describe the code, runtime, and exact input files used by a training run."""
     inputs = {
         name: file_fingerprint(path)
-        for name in ("corpus", "heldout", "english")
+        for name in ("corpus", "heldout", "english", "replay")
         if (path := getattr(args, name, None))
     }
     return {
@@ -160,15 +174,37 @@ def eval_provenance(dev: torch.device) -> dict:
     }
 
 
-def pack(tok, texts: list[str], seq_len: int) -> torch.Tensor:
+TOK_CHUNK = 2000  # texts per tokenizer call; see count_tokens
+
+
+def count_tokens(tok, texts: list[str], chunk: int = TOK_CHUNK) -> int:
+    """Total tokens in `texts`, tokenized in chunks.
+
+    A fast tokenizer called on a whole corpus at once returns Encoding objects
+    carrying ids, offsets, token strings and several masks for every token, and
+    holds all of them before returning. On the 89 MB Armenian corpus that is
+    gigabytes of host memory, and it got the job OOM-killed inside three
+    minutes. Chunking bounds the peak; each chunk is freed before the next.
+    """
+    total = 0
+    for i in range(0, len(texts), chunk):
+        batch = tok(texts[i : i + chunk], add_special_tokens=False)["input_ids"]
+        total += sum(len(x) for x in batch)
+    return total
+
+
+def pack(tok, texts: list[str], seq_len: int, chunk: int = TOK_CHUNK) -> torch.Tensor:
     """Concatenate docs with EOT between, cut into [N, seq_len] rows.
 
     Returns exactly the tokens a run will see, so budget = N * seq_len and
     "data exposure" is a number we can log for the matched-compute comparison.
+
+    Chunked for the reason count_tokens explains.
     """
     stream: list[int] = []
-    for ids in tok(texts, add_special_tokens=False)["input_ids"]:
-        stream += ids + [EOT]
+    for i in range(0, len(texts), chunk):
+        for ids in tok(texts[i : i + chunk], add_special_tokens=False)["input_ids"]:
+            stream += ids + [EOT]
     n = len(stream) // seq_len
     return torch.tensor(stream[: n * seq_len]).view(n, seq_len)
 
@@ -203,6 +239,119 @@ def freeze_old_rows(weight: torch.nn.Parameter, first_new: int) -> None:
     weight.register_hook(lambda g: torch.cat([torch.zeros_like(g[:first_new]), g[first_new:]]))
 
 
+def check_replay_not_probe(replay: str | Path, english: str | Path | None) -> None:
+    """Refuse to train on the file held out for measuring English retention.
+
+    The probe and the replay come from one stream cut in half, so the two paths
+    are easy to swap by accident, and the failure is silent: the English number
+    would simply look good, because the model had been trained on the very text
+    the number is computed over. Compared after resolving, so a relative path
+    and an absolute one naming the same file are still caught.
+    """
+    if english is None:
+        return
+    if Path(replay).resolve() == Path(english).resolve():
+        raise ValueError(
+            "--replay and --english are the same file. The probe is held out "
+            "for measuring English retention; training on it makes that "
+            "measurement meaningless."
+        )
+
+
+def mix_replay(
+    tok,
+    target: list[str],
+    replay: list[str],
+    ratio: float,
+    seed: int,
+    rep: dict,
+) -> list[str]:
+    """Mix English replay lines into the target corpus at a token share.
+
+    The share is counted in TOKENS, not lines or bytes, because tokens are what
+    the optimizer consumes and what the budget is denominated in. Counting by
+    lines would make the share depend on line length, which differs sharply
+    between a web-scraped Armenian corpus and FineWeb English.
+
+    `ratio` is the replay share of the mixture, so 0.25 means one replay token
+    for every three target tokens. A short replay file is cycled rather than
+    truncated, because the alternative is silently training on less English
+    than the ratio claims. Cycling is recorded so a run that leaned on a thin
+    replay corpus is visible in the report instead of inferred.
+
+    The mixture is shuffled under `seed`, which both interleaves the two
+    languages and keeps the result reproducible: resuming a run re-derives a
+    byte-identical mixture, so the permutation over packed rows still lines up.
+
+    Returns the shuffled mixture and writes a `replay` block into `rep`.
+    """
+    if not 0 < ratio < 1:
+        raise ValueError(f"replay ratio must be in (0, 1), got {ratio}")
+    if not replay:
+        raise ValueError("replay corpus is empty")
+
+    n_target = count_tokens(tok, target)
+    counts: list[int] = []
+    for i in range(0, len(replay), TOK_CHUNK):
+        batch = tok(replay[i : i + TOK_CHUNK], add_special_tokens=False)["input_ids"]
+        counts.extend(len(x) for x in batch)
+
+    # ratio = want / (n_target + want), solved for want.
+    want = ratio / (1 - ratio) * n_target
+
+    chosen: list[str] = []
+    taken = 0
+    cycled = False
+    i = 0
+    while taken < want:
+        if i >= len(replay):
+            i, cycled = 0, True
+        chosen.append(replay[i])
+        taken += counts[i]
+        i += 1
+
+    mixture = target + chosen
+    random.Random(seed).shuffle(mixture)
+
+    rep["replay"] = {
+        "lines": len(chosen),
+        "tokens": taken,
+        "target_tokens": n_target,
+        "ratio_requested": ratio,
+        "ratio_actual": taken / (n_target + taken),
+        "cycled": cycled,
+    }
+    return mixture
+
+
+def load_eval_docs(args) -> tuple[list[str], list[str]]:
+    """Heldout and English probe documents, both capped at --eval-docs.
+
+    Capping both matters for two separate reasons.
+
+    Cost: bits_per_byte runs one forward pass per document with no batching, so
+    an uncapped probe is not merely slow. prepare.py writes an English probe of
+    around 55,000 lines, which costs roughly forty minutes to score, twice per
+    arm, across three arms of a run. An uncapped probe consumed a whole job.
+
+    Comparability: the target-language number and the English number are read
+    side by side. Measuring one over 100 documents and the other over 55,000
+    gives them very different precision while presenting them as a pair.
+
+    --eval-docs is cheap now that it binds, so raising it buys tighter numbers:
+    500 documents costs seconds rather than the better part of an hour.
+
+    --english-docs overrides the cap for the English probe alone. The matched
+    Armenian rerun scored all 997 FLORES+ English dev sentences (the probe was
+    small, so it was never capped on that branch) next to 100 held-out
+    Armenian documents; it passes --english-docs 1000 to stay reproducible.
+    """
+    held = read_lines(args.heldout)[: args.eval_docs]
+    n_eng = getattr(args, "english_docs", None) or args.eval_docs
+    eng = read_lines(args.english)[:n_eng] if args.english else []
+    return held, eng
+
+
 def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     """Shared loop for every arm, so arms differ only in tokenizer/trainables.
 
@@ -214,8 +363,7 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
 
     dev = next(model.parameters()).device
     torch.manual_seed(args.seed)
-    held = read_lines(args.heldout)[: args.eval_docs]
-    eng = read_lines(args.english) if args.english else []
+    held, eng = load_eval_docs(args)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     ckpt_path = out / "ckpt.pt"
@@ -237,18 +385,47 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     print(rep, flush=True)
 
     texts = read_lines(args.corpus)
+    rep["target_bytes"] = sum(len(t.encode()) for t in texts)
+    if getattr(args, "replay", None):
+        check_replay_not_probe(args.replay, args.english)
+        texts = mix_replay(
+            tok, texts, read_lines(args.replay), args.replay_ratio, args.seed, rep
+        )
+        print(f"replay: {rep['replay']}", flush=True)
     data = pack(tok, texts, args.seq_len)
     tot_bytes = sum(len(t.encode()) for t in texts)
-    n_tok_corpus = sum(len(x) for x in tok(texts, add_special_tokens=False)["input_ids"])
+    n_tok_corpus = count_tokens(tok, texts)
     bytes_per_tok = tot_bytes / n_tok_corpus
-    steps = int(args.tokens // (args.batch * args.seq_len))
+    # Matched compute and matched text are different experiments and cannot be
+    # satisfied at once. An extended tokenizer packs more bytes into every
+    # token, so an equal token budget hands it roughly 3.5x the Armenian text
+    # that the original-tokenizer arm sees (12.95 MB against 3.72 MB in our
+    # October run). Budgeting by bytes equalizes the text and leaves the step
+    # counts unequal instead. Which one a run chose is recorded in the report
+    # so a result is never read as the other kind of comparison.
+    if getattr(args, "byte_budget", None):
+        token_budget = args.byte_budget / bytes_per_tok
+        rep["budget"] = {"kind": "bytes", "requested_bytes": float(args.byte_budget)}
+    else:
+        token_budget = args.tokens
+        rep["budget"] = {"kind": "tokens", "requested_tokens": float(args.tokens)}
+
+    steps = int(token_budget // (args.batch * args.seq_len))
+    rep["budget"].update(
+        {
+            "steps": steps,
+            "bytes_per_token": bytes_per_tok,
+            "planned_tokens": steps * args.batch * args.seq_len,
+            "planned_bytes": int(steps * args.batch * args.seq_len * bytes_per_tok),
+        }
+    )
     # Gradient accumulation: the optimizer still steps once per `batch` rows, so
     # step count, LR schedule and tokens per step are unchanged; only peak memory
     # drops. Older runs and tests carry no micro_batch, which means "whole batch".
     micro = getattr(args, "micro_batch", None) or args.batch
     if args.batch % micro:
         raise ValueError(f"--batch {args.batch} is not a multiple of --micro-batch {micro}")
-    opt =torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
+    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 20) * max(0.05, 1 - s / max(steps, 1))
     )
@@ -333,7 +510,22 @@ def add_common_args(ap) -> None:
     ap.add_argument("--corpus", required=True)
     ap.add_argument("--heldout", required=True)
     ap.add_argument("--english")
-    ap.add_argument("--tokens", type=float, default=2e6, help="training token budget (compute)")
+    budget = ap.add_mutually_exclusive_group()
+    budget.add_argument(
+        "--tokens",
+        type=float,
+        default=2e6,
+        help="token budget: MATCHED COMPUTE. Both arms do the same number of "
+        "optimizer steps on the same batch shape.",
+    )
+    budget.add_argument(
+        "--bytes",
+        type=float,
+        default=None,
+        dest="byte_budget",
+        help="byte budget: MATCHED TEXT. Converted to steps using this corpus's "
+        "own bytes-per-token, so both arms read the same amount of the language.",
+    )
     ap.add_argument("--seq-len", type=int, default=256)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument(
@@ -346,7 +538,27 @@ def add_common_args(ap) -> None:
              "with different tokenizers read the same documents in the same order",
     )
     ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument(
+        "--replay",
+        help="English text mixed into training to limit forgetting. MUST NOT "
+        "be the --english probe, which is held out to measure retention; "
+        "run_training refuses if the two resolve to the same file. Both arms "
+        "of a comparison must replay identically, or the English result "
+        "measures the replay instead of the tokenizer.",
+    )
+    ap.add_argument(
+        "--replay-ratio",
+        type=float,
+        default=0.25,
+        help="replay share of the mixture, counted in tokens. configs/vocab.yaml "
+        "names target-plus-English for stage 2 but fixes no number, so this is "
+        "a starting point rather than a finding.",
+    )
     ap.add_argument("--eval-docs", type=int, default=100)
+    ap.add_argument(
+        "--english-docs", type=int, default=None,
+        help="cap on English probe documents (default: --eval-docs)",
+    )
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument(
         "--save-every",

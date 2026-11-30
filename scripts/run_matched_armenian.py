@@ -82,6 +82,8 @@ def plan(root: Path, tokens: float, micro: int = 1, save_every: int = 50) -> lis
         str(DATA / "heldout.txt"),
         "--english",
         str(DATA / "english.txt"),
+        "--english-docs",  # all 997 FLORES+ English dev sentences, as in the 3080 runs
+        "1000",
         "--tokens",
         str(tokens),
         "--batch",
