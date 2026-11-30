@@ -1,0 +1,655 @@
+{
+  "benchmark": {
+    "lang": "hye_Armn",
+    "split": "dev",
+    "sentences": 100,
+    "warmup": 5,
+    "repeats": 20
+  },
+  "environment": {
+    "device": "cuda",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.0",
+    "dtype": "bfloat16"
+  },
+  "models": {
+    "stock": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 15094,
+      "bytes_per_token": 1.8468928050881144,
+      "median_seconds": 1.4948263499991299,
+      "p90_seconds": 1.6571827999978268,
+      "tokens_per_second": 10097.493932996824,
+      "bytes_per_second": 18648.98889427272,
+      "checkpoint": {
+        "spec": "Qwen/Qwen3-0.6B",
+        "hub_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "files": {
+          "model.safetensors": {
+            "bytes": 1503300328,
+            "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+          },
+          "config.json": {
+            "bytes": 726,
+            "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+          },
+          "tokenizer.json": {
+            "bytes": 11422654,
+            "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+          }
+        }
+      }
+    },
+    "hye_base_emb_lr1e-3": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 15094,
+      "bytes_per_token": 1.8468928050881144,
+      "median_seconds": 1.5287049999988085,
+      "p90_seconds": 1.6917912999997498,
+      "tokens_per_second": 9873.716642525382,
+      "bytes_per_second": 18235.696226558903,
+      "checkpoint": {
+        "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-3",
+        "path": "C:/tokpremium-3080/run/checkpoints/hye_base_emb_lr1e-3",
+        "files": {
+          "model.safetensors": {
+            "bytes": 1192135096,
+            "sha256": "0aea54501ac105df7aab067b7980bc96cb2e21f3802834c28e085d84663e1f9b"
+          },
+          "config.json": {
+            "bytes": 1480,
+            "sha256": "24107b214f2b6fd20f52f369d7707fb9d0e7cac9ad6ce83397052420531180df"
+          },
+          "tokenizer.json": {
+            "bytes": 11422654,
+            "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+          }
+        },
+        "training_report": {
+          "sha256": "cf91da78fc2980c9896d20d2c2ca1720805a02fc12e14f0cae32b49558856aed",
+          "args": {
+            "model": "Qwen/Qwen3-0.6B",
+            "trainable": "emb",
+            "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-3",
+            "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+            "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+            "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+            "tokens": 2000000.0,
+            "seq_len": 256,
+            "batch": 16,
+            "micro_batch": 4,
+            "order": "sequential",
+            "lr": 0.001,
+            "eval_docs": 100,
+            "seed": 0,
+            "save_every": 100
+          },
+          "provenance": {
+            "started_at_utc": "2026-11-27T23:49:43.258686+00:00",
+            "git": {
+              "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+              "dirty": false
+            },
+            "environment": {
+              "python": "3.11.9",
+              "torch": "2.14.1+cu130",
+              "transformers": "5.20.0",
+              "device": "cuda:0",
+              "gpu": "NVIDIA GeForce RTX 3080"
+            },
+            "inputs": {
+              "corpus": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+                "bytes": 16000332,
+                "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+              },
+              "heldout": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+                "bytes": 387995,
+                "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+              },
+              "english": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+                "bytes": 126287,
+                "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hye_base_emb_lr1e-3_text": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 15094,
+      "bytes_per_token": 1.8468928050881144,
+      "median_seconds": 1.5106984000012744,
+      "p90_seconds": 1.7483695000009902,
+      "tokens_per_second": 9991.40529968607,
+      "bytes_per_second": 18453.05456070946,
+      "checkpoint": {
+        "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-3_text",
+        "path": "C:/tokpremium-3080/run/checkpoints/hye_base_emb_lr1e-3_text",
+        "files": {
+          "model.safetensors": {
+            "bytes": 1192135096,
+            "sha256": "3f5591c4e8ae12a4a3f192ded43eca23b509d684018564be0747393a462f965f"
+          },
+          "config.json": {
+            "bytes": 1480,
+            "sha256": "24107b214f2b6fd20f52f369d7707fb9d0e7cac9ad6ce83397052420531180df"
+          },
+          "tokenizer.json": {
+            "bytes": 11422654,
+            "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+          }
+        },
+        "training_report": {
+          "sha256": "2e3ca868b846260476f195c48e6ba232f08274b7fbc31a958190702be002d2b4",
+          "args": {
+            "model": "Qwen/Qwen3-0.6B",
+            "trainable": "emb",
+            "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-3_text",
+            "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+            "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+            "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+            "tokens": 7009505.0,
+            "seq_len": 256,
+            "batch": 16,
+            "micro_batch": 4,
+            "order": "sequential",
+            "lr": 0.001,
+            "eval_docs": 100,
+            "seed": 0,
+            "save_every": 100
+          },
+          "provenance": {
+            "started_at_utc": "2026-11-28T00:28:00.598827+00:00",
+            "git": {
+              "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+              "dirty": false
+            },
+            "environment": {
+              "python": "3.11.9",
+              "torch": "2.14.1+cu130",
+              "transformers": "5.20.0",
+              "device": "cuda:0",
+              "gpu": "NVIDIA GeForce RTX 3080"
+            },
+            "inputs": {
+              "corpus": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+                "bytes": 16000332,
+                "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+              },
+              "heldout": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+                "bytes": 387995,
+                "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+              },
+              "english": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+                "bytes": 126287,
+                "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hye_stage1_emb_lr1e-3": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 4442,
+      "bytes_per_token": 6.275776677172445,
+      "median_seconds": 1.3163425999991887,
+      "p90_seconds": 1.606422000000748,
+      "tokens_per_second": 3374.5014405844936,
+      "bytes_per_second": 21177.61743790498,
+      "checkpoint": {
+        "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_emb_lr1e-3",
+        "path": "C:/tokpremium-3080/run/checkpoints/hye_stage1_emb_lr1e-3",
+        "files": {
+          "model.safetensors": {
+            "bytes": 1199976896,
+            "sha256": "d8b5c08022e2692994f8bdb0b6ae49175e78d4cb64a5d0c0ce98d8d9895fa3de"
+          },
+          "config.json": {
+            "bytes": 1480,
+            "sha256": "75cb6b48266c61e155be1a87ac5ec5433f32a0b5e0ce9601e2a30c2265be25ed"
+          },
+          "tokenizer.json": {
+            "bytes": 11830400,
+            "sha256": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f"
+          }
+        },
+        "training_report": {
+          "sha256": "f1ff47ac3124d1baeb4664db50030ca0c397d1de3bbec42cf4f61873a48e7acc",
+          "args": {
+            "ckpt": "C:\\tokpremium-3080\\run\\checkpoints\\hye_Armn_4096_meaninit",
+            "first_new": 151669,
+            "trainable": "emb",
+            "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_emb_lr1e-3",
+            "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+            "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+            "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+            "tokens": 2000000.0,
+            "seq_len": 256,
+            "batch": 16,
+            "micro_batch": 4,
+            "order": "sequential",
+            "lr": 0.001,
+            "eval_docs": 100,
+            "seed": 0,
+            "save_every": 100
+          },
+          "provenance": {
+            "started_at_utc": "2026-11-27T23:40:08.594779+00:00",
+            "git": {
+              "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+              "dirty": false
+            },
+            "environment": {
+              "python": "3.11.9",
+              "torch": "2.14.1+cu130",
+              "transformers": "5.20.0",
+              "device": "cuda:0",
+              "gpu": "NVIDIA GeForce RTX 3080"
+            },
+            "inputs": {
+              "corpus": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+                "bytes": 16000332,
+                "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+              },
+              "heldout": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+                "bytes": 387995,
+                "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+              },
+              "english": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+                "bytes": 126287,
+                "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hye_stage1_new_lr1e-3": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 4442,
+      "bytes_per_token": 6.275776677172445,
+      "median_seconds": 1.382172300000093,
+      "p90_seconds": 1.599323499998718,
+      "tokens_per_second": 3213.7816681753075,
+      "bytes_per_second": 20168.976038658948,
+      "checkpoint": {
+        "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_new_lr1e-3",
+        "path": "C:/tokpremium-3080/run/checkpoints/hye_stage1_new_lr1e-3",
+        "files": {
+          "model.safetensors": {
+            "bytes": 1199976896,
+            "sha256": "1ec941aadc067acf3e329ca1a138ad21ff7f4f3c8c98bf8ec09fb19b335856bf"
+          },
+          "config.json": {
+            "bytes": 1480,
+            "sha256": "75cb6b48266c61e155be1a87ac5ec5433f32a0b5e0ce9601e2a30c2265be25ed"
+          },
+          "tokenizer.json": {
+            "bytes": 11830400,
+            "sha256": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f"
+          }
+        },
+        "training_report": {
+          "sha256": "ac30a43630bab3b961b117d30ca6c05199f5c647455c7211907307071adef417",
+          "args": {
+            "ckpt": "C:\\tokpremium-3080\\run\\checkpoints\\hye_Armn_4096_meaninit",
+            "first_new": 151669,
+            "trainable": "new",
+            "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_new_lr1e-3",
+            "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+            "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+            "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+            "tokens": 2000000.0,
+            "seq_len": 256,
+            "batch": 16,
+            "micro_batch": 4,
+            "order": "sequential",
+            "lr": 0.001,
+            "eval_docs": 100,
+            "seed": 0,
+            "save_every": 100
+          },
+          "provenance": {
+            "started_at_utc": "2026-11-27T23:30:34.158413+00:00",
+            "git": {
+              "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+              "dirty": false
+            },
+            "environment": {
+              "python": "3.11.9",
+              "torch": "2.14.1+cu130",
+              "transformers": "5.20.0",
+              "device": "cuda:0",
+              "gpu": "NVIDIA GeForce RTX 3080"
+            },
+            "inputs": {
+              "corpus": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+                "bytes": 16000332,
+                "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+              },
+              "heldout": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+                "bytes": 387995,
+                "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+              },
+              "english": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+                "bytes": 126287,
+                "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hye_base_emb_lr1e-4": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 15094,
+      "bytes_per_token": 1.8468928050881144,
+      "median_seconds": 1.4847697999994125,
+      "p90_seconds": 1.6584688000002643,
+      "tokens_per_second": 10165.88564773204,
+      "bytes_per_second": 18775.301060144833,
+      "checkpoint": {
+        "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-4",
+        "path": "C:/tokpremium-3080/run/checkpoints/hye_base_emb_lr1e-4",
+        "files": {
+          "model.safetensors": {
+            "bytes": 1192135096,
+            "sha256": "06c7d3b5f1951e8c6bd185d002860efedca0c423011a3aefcaf7a56b568f9d64"
+          },
+          "config.json": {
+            "bytes": 1480,
+            "sha256": "24107b214f2b6fd20f52f369d7707fb9d0e7cac9ad6ce83397052420531180df"
+          },
+          "tokenizer.json": {
+            "bytes": 11422654,
+            "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+          }
+        },
+        "training_report": {
+          "sha256": "d447466706bafe820e114e41cf36af2637b001749fa02360df2ab03087bcd7e4",
+          "args": {
+            "model": "Qwen/Qwen3-0.6B",
+            "trainable": "emb",
+            "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-4",
+            "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+            "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+            "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+            "tokens": 2000000.0,
+            "seq_len": 256,
+            "batch": 16,
+            "micro_batch": 4,
+            "order": "sequential",
+            "lr": 0.0001,
+            "eval_docs": 100,
+            "seed": 0,
+            "save_every": 100
+          },
+          "provenance": {
+            "started_at_utc": "2026-11-28T00:18:26.150040+00:00",
+            "git": {
+              "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+              "dirty": false
+            },
+            "environment": {
+              "python": "3.11.9",
+              "torch": "2.14.1+cu130",
+              "transformers": "5.20.0",
+              "device": "cuda:0",
+              "gpu": "NVIDIA GeForce RTX 3080"
+            },
+            "inputs": {
+              "corpus": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+                "bytes": 16000332,
+                "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+              },
+              "heldout": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+                "bytes": 387995,
+                "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+              },
+              "english": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+                "bytes": 126287,
+                "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hye_stage1_emb_lr1e-4": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 4442,
+      "bytes_per_token": 6.275776677172445,
+      "median_seconds": 1.3379014499987534,
+      "p90_seconds": 1.6387329999997746,
+      "tokens_per_second": 3320.1249613745013,
+      "bytes_per_second": 20836.362797892158,
+      "checkpoint": {
+        "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_emb_lr1e-4",
+        "path": "C:/tokpremium-3080/run/checkpoints/hye_stage1_emb_lr1e-4",
+        "files": {
+          "model.safetensors": {
+            "bytes": 1199976896,
+            "sha256": "8570780f6360e1c7ad30bc7155832ae4dfdf1dd88273fd0ceab2ec7e83ddca82"
+          },
+          "config.json": {
+            "bytes": 1480,
+            "sha256": "75cb6b48266c61e155be1a87ac5ec5433f32a0b5e0ce9601e2a30c2265be25ed"
+          },
+          "tokenizer.json": {
+            "bytes": 11830400,
+            "sha256": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f"
+          }
+        },
+        "training_report": {
+          "sha256": "b610ed7be0ed5056eead7beda89a29548278b6fa00d2ecad780665a1fff33f21",
+          "args": {
+            "ckpt": "C:\\tokpremium-3080\\run\\checkpoints\\hye_Armn_4096_meaninit",
+            "first_new": 151669,
+            "trainable": "emb",
+            "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_emb_lr1e-4",
+            "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+            "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+            "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+            "tokens": 2000000.0,
+            "seq_len": 256,
+            "batch": 16,
+            "micro_batch": 4,
+            "order": "sequential",
+            "lr": 0.0001,
+            "eval_docs": 100,
+            "seed": 0,
+            "save_every": 100
+          },
+          "provenance": {
+            "started_at_utc": "2026-11-28T00:08:51.240363+00:00",
+            "git": {
+              "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+              "dirty": false
+            },
+            "environment": {
+              "python": "3.11.9",
+              "torch": "2.14.1+cu130",
+              "transformers": "5.20.0",
+              "device": "cuda:0",
+              "gpu": "NVIDIA GeForce RTX 3080"
+            },
+            "inputs": {
+              "corpus": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+                "bytes": 16000332,
+                "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+              },
+              "heldout": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+                "bytes": 387995,
+                "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+              },
+              "english": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+                "bytes": 126287,
+                "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hye_stage1_new_lr1e-4": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 4442,
+      "bytes_per_token": 6.275776677172445,
+      "median_seconds": 1.4016828999992867,
+      "p90_seconds": 1.5696042999989004,
+      "tokens_per_second": 3169.0477211373986,
+      "bytes_per_second": 19888.23577716057,
+      "checkpoint": {
+        "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_new_lr1e-4",
+        "path": "C:/tokpremium-3080/run/checkpoints/hye_stage1_new_lr1e-4",
+        "files": {
+          "model.safetensors": {
+            "bytes": 1199976896,
+            "sha256": "51e7a41285094f5658824d40a06a260501eddbb96ca558f8f31e758ba83d59c7"
+          },
+          "config.json": {
+            "bytes": 1480,
+            "sha256": "75cb6b48266c61e155be1a87ac5ec5433f32a0b5e0ce9601e2a30c2265be25ed"
+          },
+          "tokenizer.json": {
+            "bytes": 11830400,
+            "sha256": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f"
+          }
+        },
+        "training_report": {
+          "sha256": "d874767d1f918d3ef347a6a668dcc0a18092db62bc81bd2411dee9c260901437",
+          "args": {
+            "ckpt": "C:\\tokpremium-3080\\run\\checkpoints\\hye_Armn_4096_meaninit",
+            "first_new": 151669,
+            "trainable": "new",
+            "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_new_lr1e-4",
+            "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+            "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+            "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+            "tokens": 2000000.0,
+            "seq_len": 256,
+            "batch": 16,
+            "micro_batch": 4,
+            "order": "sequential",
+            "lr": 0.0001,
+            "eval_docs": 100,
+            "seed": 0,
+            "save_every": 100
+          },
+          "provenance": {
+            "started_at_utc": "2026-11-27T23:59:17.072739+00:00",
+            "git": {
+              "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+              "dirty": false
+            },
+            "environment": {
+              "python": "3.11.9",
+              "torch": "2.14.1+cu130",
+              "transformers": "5.20.0",
+              "device": "cuda:0",
+              "gpu": "NVIDIA GeForce RTX 3080"
+            },
+            "inputs": {
+              "corpus": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+                "bytes": 16000332,
+                "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+              },
+              "heldout": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+                "bytes": 387995,
+                "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+              },
+              "english": {
+                "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+                "bytes": 126287,
+                "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "hye_base_emb_lr1e-3_vs_stock": {
+      "token_ratio": 1.0,
+      "prefill_time_ratio": 1.0226639368510586,
+      "bytes_per_second_ratio": 0.9778383337532716
+    },
+    "hye_base_emb_lr1e-3_text_vs_stock": {
+      "token_ratio": 1.0,
+      "prefill_time_ratio": 1.0106179891745646,
+      "bytes_per_second_ratio": 0.9894935680066048
+    },
+    "hye_stage1_emb_lr1e-3_vs_stock": {
+      "token_ratio": 0.29428912150523384,
+      "prefill_time_ratio": 0.8805990073696218,
+      "bytes_per_second_ratio": 1.1355906509445575
+    },
+    "hye_stage1_new_lr1e-3_vs_stock": {
+      "token_ratio": 0.29428912150523384,
+      "prefill_time_ratio": 0.924637366742229,
+      "bytes_per_second_ratio": 1.0815050699533115
+    },
+    "hye_base_emb_lr1e-4_vs_stock": {
+      "token_ratio": 1.0,
+      "prefill_time_ratio": 0.9932724292693106,
+      "bytes_per_second_ratio": 1.0067731374922373
+    },
+    "hye_stage1_emb_lr1e-4_vs_stock": {
+      "token_ratio": 0.29428912150523384,
+      "prefill_time_ratio": 0.8950213180276975,
+      "bytes_per_second_ratio": 1.1172918229519242
+    },
+    "hye_stage1_new_lr1e-4_vs_stock": {
+      "token_ratio": 0.29428912150523384,
+      "prefill_time_ratio": 0.9376894513533981,
+      "bytes_per_second_ratio": 1.0664511566773702
+    }
+  },
+  "provenance": {
+    "evaluated_at_utc": "2026-11-28T01:23:27.788799+00:00",
+    "git": {
+      "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+      "dirty": false
+    },
+    "environment": {
+      "python": "3.11.9",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.20.0",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 3080"
+    }
+  }
+}

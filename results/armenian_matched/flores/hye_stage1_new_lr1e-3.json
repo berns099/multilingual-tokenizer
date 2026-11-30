@@ -1,0 +1,164 @@
+{
+ "hye_stage1_new_lr1e-3": {
+  "bpb_target": 1.2246061283874885,
+  "bpb_english": 1.2591804755998384,
+  "tokens_target": 39009,
+  "tokens_english": 26255,
+  "repetition_target": 0.5263157894736842,
+  "repetition_target_stats": {
+   "mean": 0.5263157894736842,
+   "median": 0.6140350877192983,
+   "p90": 0.9122807017543859,
+   "max": 0.9122807017543859
+  },
+  "n_prompts_target": 5,
+  "repetition_english": 0.44912280701754387,
+  "repetition_english_stats": {
+   "mean": 0.44912280701754387,
+   "median": 0.4385964912280702,
+   "p90": 0.6842105263157895,
+   "max": 0.6842105263157895
+  },
+  "n_prompts_english": 5,
+  "generations": {
+   "target": [
+    {
+     "prompt": "Երկուշաբթի օրը Բժշկության Ստենֆորդի համալսարանի դպրոցի գիտնա",
+     "continuation": " անունը կարծերի անդամն անունը կարծերի անդամն անունը կարծերի անդամն",
+     "repetition": 0.6491228070175439
+    },
+    {
+     "prompt": "Առաջատար հետազոտողները նշում են, որ սա կարող է բուժվող հիվան",
+     "continuation": " է, որ 2019 թ. 10-ին 2020 թ. 10-ին 2021 թ. 10-ին 2022 թ. 10-ին 2023 թ. 10-ին 2",
+     "repetition": 0.45614035087719296
+    },
+    {
+     "prompt": "Տեղական ժամանակով 9:30 (02:30` ունիվերսալ ժամային գոտի) JAS ",
+     "continuation": "1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 ",
+     "repetition": 0.9122807017543859
+    },
+    {
+     "prompt": "Օդաչուն ջոկատի հրամանատար Դայլոկրիտ Պատավին էր:",
+     "continuation": " 1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. ",
+     "repetition": 0.0
+    },
+    {
+     "prompt": "Տեղական լրատվամիջոցները հայտնում են, որ օդանավակայանի մի հրդ",
+     "continuation": "ան ու համարածածին համար է 1000000000000000000000000000000000000",
+     "repetition": 0.6140350877192983
+    }
+   ],
+   "english": [
+    {
+     "prompt": "On Monday, scientists from the Stanford University School of",
+     "continuation": " Science and the University of California, San Diego, and the University of Chicago have published a study that shows that the number of people who have been infected with the virus in the United States is increasing rapidly. The study says that the number of people who have been infected with the virus is increasing rapidly because",
+     "repetition": 0.17543859649122806
+    },
+    {
+     "prompt": "Lead researchers say this may bring early detection of cance",
+     "continuation": "\n... and early treatment of the disease. The study was conducted in the\n... of the country. The researchers used a new type of technology to\n... the disease. The study was conducted in the\n... of the country. The researchers used a new type of technology to\n... the disease",
+     "repetition": 0.4385964912280702
+    },
+    {
+     "prompt": "The JAS 39C Gripen crashed onto a runway at around 9:30 am l",
+     "continuation": ". 10, 2013, and the pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot,",
+     "repetition": 0.6842105263157895
+    },
+    {
+     "prompt": "The pilot was identified as Squadron Leader Dilokrit Pattave",
+     "continuation": ", a former pilot of the Royal Air Force, who was born in 1950. He was a member of the Royal Air Force, and was a member of the Royal Air Force's Air Transport Command. He was a member of the Royal Air Force's Air Transport Command, and was",
+     "repetition": 0.33333333333333337
+    },
+    {
+     "prompt": "Local media reports an airport fire vehicle rolled over whil",
+     "continuation": " the fire department was still on the scene. The fire department was able to get to the scene quickly, but the fire department was still on the scene. The fire department was able to get to the scene quickly, but the fire department was still on the scene. The fire department was able to get",
+     "repetition": 0.6140350877192983
+    }
+   ]
+  },
+  "checkpoint": {
+   "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_new_lr1e-3",
+   "path": "C:/tokpremium-3080/run/checkpoints/hye_stage1_new_lr1e-3",
+   "files": {
+    "model.safetensors": {
+     "bytes": 1199976896,
+     "sha256": "1ec941aadc067acf3e329ca1a138ad21ff7f4f3c8c98bf8ec09fb19b335856bf"
+    },
+    "config.json": {
+     "bytes": 1480,
+     "sha256": "75cb6b48266c61e155be1a87ac5ec5433f32a0b5e0ce9601e2a30c2265be25ed"
+    },
+    "tokenizer.json": {
+     "bytes": 11830400,
+     "sha256": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f"
+    }
+   },
+   "training_report": {
+    "sha256": "ac30a43630bab3b961b117d30ca6c05199f5c647455c7211907307071adef417",
+    "args": {
+     "ckpt": "C:\\tokpremium-3080\\run\\checkpoints\\hye_Armn_4096_meaninit",
+     "first_new": 151669,
+     "trainable": "new",
+     "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_new_lr1e-3",
+     "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+     "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+     "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+     "tokens": 2000000.0,
+     "seq_len": 256,
+     "batch": 16,
+     "micro_batch": 4,
+     "order": "sequential",
+     "lr": 0.001,
+     "eval_docs": 100,
+     "seed": 0,
+     "save_every": 100
+    },
+    "provenance": {
+     "started_at_utc": "2026-11-27T23:30:34.158413+00:00",
+     "git": {
+      "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+      "dirty": false
+     },
+     "environment": {
+      "python": "3.11.9",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.20.0",
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 3080"
+     },
+     "inputs": {
+      "corpus": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+       "bytes": 16000332,
+       "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+      },
+      "heldout": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+       "bytes": 387995,
+       "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+      },
+      "english": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+       "bytes": 126287,
+       "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+      }
+     }
+    }
+   }
+  },
+  "evaluated_with": {
+   "evaluated_at_utc": "2026-11-28T01:01:53.536473+00:00",
+   "git": {
+    "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+    "dirty": false
+   },
+   "environment": {
+    "python": "3.11.9",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080"
+   }
+  }
+ }
+}

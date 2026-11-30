@@ -1,0 +1,66 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  36%|███▋      | 113/311 [00:00<00:00, 891.29it/s]Loading weights:  65%|██████▌   | 203/311 [00:00<00:00, 754.89it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1178.57it/s]
+{'args': {'model': 'Qwen/Qwen3-0.6B', 'trainable': 'emb', 'out': 'C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-4', 'corpus': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt', 'heldout': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt', 'english': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt', 'tokens': 2000000.0, 'seq_len': 256, 'batch': 16, 'micro_batch': 4, 'order': 'sequential', 'lr': 0.0001, 'eval_docs': 100, 'seed': 0, 'save_every': 100}, 'provenance': {'started_at_utc': '2026-11-28T00:18:26.150040+00:00', 'git': {'commit': 'f376b71b4ccacaf919cf2b8748f920f28eb51655', 'dirty': False}, 'environment': {'python': '3.11.9', 'torch': '2.14.1+cu130', 'transformers': '5.20.0', 'device': 'cuda:0', 'gpu': 'NVIDIA GeForce RTX 3080'}, 'inputs': {'corpus': {'path': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt', 'bytes': 16000332, 'sha256': '6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6'}, 'heldout': {'path': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt', 'bytes': 387995, 'sha256': '39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8'}, 'english': {'path': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt', 'bytes': 126287, 'sha256': '51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a'}}}, 'tokens_seen': 0, 'bpb_tel_before': 1.4351669985840652, 'bpb_eng_before': 1.2602687887327881}
+step 1/488 loss 1.957 3,245 tok/s
+step 26/488 loss 1.709 3,988 tok/s
+step 51/488 loss 1.629 3,983 tok/s
+step 76/488 loss 1.659 3,977 tok/s
+step 101/488 loss 1.621 3,897 tok/s
+step 126/488 loss 1.652 3,911 tok/s
+step 151/488 loss 1.556 3,920 tok/s
+step 176/488 loss 1.527 3,926 tok/s
+step 201/488 loss 1.569 3,889 tok/s
+step 226/488 loss 1.560 3,898 tok/s
+step 251/488 loss 1.705 3,905 tok/s
+step 276/488 loss 1.591 3,911 tok/s
+step 301/488 loss 1.537 3,888 tok/s
+step 326/488 loss 1.655 3,895 tok/s
+step 351/488 loss 1.541 3,900 tok/s
+step 376/488 loss 1.609 3,904 tok/s
+step 401/488 loss 1.593 3,887 tok/s
+step 426/488 loss 1.594 3,892 tok/s
+step 451/488 loss 1.674 3,896 tok/s
+step 476/488 loss 1.495 3,900 tok/s
+step 488/488 loss 1.484 3,901 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.77it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.77it/s]
+{
+ "provenance": {
+  "started_at_utc": "2026-11-28T00:18:26.150040+00:00",
+  "git": {
+   "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+   "dirty": false
+  },
+  "environment": {
+   "python": "3.11.9",
+   "torch": "2.14.1+cu130",
+   "transformers": "5.20.0",
+   "device": "cuda:0",
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "inputs": {
+   "corpus": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+    "bytes": 16000332,
+    "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+   },
+   "heldout": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+    "bytes": 387995,
+    "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+   },
+   "english": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+    "bytes": 126287,
+    "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+   }
+  }
+ },
+ "tokens_seen": 1998848,
+ "bpb_tel_before": 1.4351669985840652,
+ "bpb_eng_before": 1.2602687887327881,
+ "seconds": 530.366533279419,
+ "bytes_seen": 3728711,
+ "train_bytes_per_token": 1.8654299950626334,
+ "epochs": 0.2325262813067691,
+ "bpb_tel_after": 1.1645231543645564,
+ "bpb_eng_after": 1.3088432416379703
+}

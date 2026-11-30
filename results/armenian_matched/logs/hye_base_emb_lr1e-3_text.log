@@ -1,0 +1,115 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  19%|█▊        | 58/311 [00:00<00:00, 542.90it/s]Loading weights:  49%|████▊     | 151/311 [00:00<00:00, 719.14it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1157.94it/s]
+{'args': {'model': 'Qwen/Qwen3-0.6B', 'trainable': 'emb', 'out': 'C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-3_text', 'corpus': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt', 'heldout': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt', 'english': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt', 'tokens': 7009505.0, 'seq_len': 256, 'batch': 16, 'micro_batch': 4, 'order': 'sequential', 'lr': 0.001, 'eval_docs': 100, 'seed': 0, 'save_every': 100}, 'provenance': {'started_at_utc': '2026-11-28T00:28:00.598827+00:00', 'git': {'commit': 'f376b71b4ccacaf919cf2b8748f920f28eb51655', 'dirty': False}, 'environment': {'python': '3.11.9', 'torch': '2.14.1+cu130', 'transformers': '5.20.0', 'device': 'cuda:0', 'gpu': 'NVIDIA GeForce RTX 3080'}, 'inputs': {'corpus': {'path': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt', 'bytes': 16000332, 'sha256': '6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6'}, 'heldout': {'path': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt', 'bytes': 387995, 'sha256': '39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8'}, 'english': {'path': 'C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt', 'bytes': 126287, 'sha256': '51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a'}}}, 'tokens_seen': 0, 'bpb_tel_before': 1.4351669985840652, 'bpb_eng_before': 1.2602687887327881}
+step 1/1711 loss 1.957 3,332 tok/s
+step 26/1711 loss 1.547 3,994 tok/s
+step 51/1711 loss 1.541 3,987 tok/s
+step 76/1711 loss 1.595 3,980 tok/s
+step 101/1711 loss 1.547 3,899 tok/s
+step 126/1711 loss 1.619 3,912 tok/s
+step 151/1711 loss 1.516 3,921 tok/s
+step 176/1711 loss 1.464 3,928 tok/s
+step 201/1711 loss 1.507 3,891 tok/s
+step 226/1711 loss 1.528 3,900 tok/s
+step 251/1711 loss 1.687 3,906 tok/s
+step 276/1711 loss 1.561 3,912 tok/s
+step 301/1711 loss 1.509 3,889 tok/s
+step 326/1711 loss 1.618 3,896 tok/s
+step 351/1711 loss 1.535 3,901 tok/s
+step 376/1711 loss 1.576 3,905 tok/s
+step 401/1711 loss 1.581 3,889 tok/s
+step 426/1711 loss 1.595 3,893 tok/s
+step 451/1711 loss 1.737 3,897 tok/s
+step 476/1711 loss 1.541 3,901 tok/s
+step 501/1711 loss 1.530 3,888 tok/s
+step 526/1711 loss 1.694 3,892 tok/s
+step 551/1711 loss 1.563 3,895 tok/s
+step 576/1711 loss 1.450 3,899 tok/s
+step 601/1711 loss 1.604 3,888 tok/s
+step 626/1711 loss 1.453 3,891 tok/s
+step 651/1711 loss 1.595 3,894 tok/s
+step 676/1711 loss 1.533 3,897 tok/s
+step 701/1711 loss 1.614 3,888 tok/s
+step 726/1711 loss 1.560 3,890 tok/s
+step 751/1711 loss 1.443 3,893 tok/s
+step 776/1711 loss 1.603 3,895 tok/s
+step 801/1711 loss 1.538 3,888 tok/s
+step 826/1711 loss 1.344 3,890 tok/s
+step 851/1711 loss 1.527 3,892 tok/s
+step 876/1711 loss 1.512 3,894 tok/s
+step 901/1711 loss 1.549 3,887 tok/s
+step 926/1711 loss 1.564 3,890 tok/s
+step 951/1711 loss 1.554 3,892 tok/s
+step 976/1711 loss 1.460 3,894 tok/s
+step 1001/1711 loss 1.539 3,887 tok/s
+step 1026/1711 loss 1.356 3,889 tok/s
+step 1051/1711 loss 1.631 3,891 tok/s
+step 1076/1711 loss 1.694 3,893 tok/s
+step 1101/1711 loss 1.497 3,887 tok/s
+step 1126/1711 loss 1.491 3,889 tok/s
+step 1151/1711 loss 1.496 3,891 tok/s
+step 1176/1711 loss 1.434 3,892 tok/s
+step 1201/1711 loss 1.492 3,887 tok/s
+step 1226/1711 loss 1.376 3,889 tok/s
+step 1251/1711 loss 1.416 3,890 tok/s
+step 1276/1711 loss 1.448 3,892 tok/s
+step 1301/1711 loss 1.429 3,887 tok/s
+step 1326/1711 loss 1.422 3,888 tok/s
+step 1351/1711 loss 1.458 3,890 tok/s
+step 1376/1711 loss 1.521 3,891 tok/s
+step 1401/1711 loss 1.429 3,887 tok/s
+step 1426/1711 loss 1.493 3,888 tok/s
+step 1451/1711 loss 1.360 3,889 tok/s
+step 1476/1711 loss 1.531 3,891 tok/s
+step 1501/1711 loss 1.388 3,886 tok/s
+step 1526/1711 loss 1.501 3,888 tok/s
+step 1551/1711 loss 1.706 3,889 tok/s
+step 1576/1711 loss 1.521 3,890 tok/s
+step 1601/1711 loss 1.577 3,886 tok/s
+step 1626/1711 loss 1.294 3,888 tok/s
+step 1651/1711 loss 1.521 3,889 tok/s
+step 1676/1711 loss 1.360 3,890 tok/s
+step 1701/1711 loss 1.224 3,886 tok/s
+step 1711/1711 loss 1.400 3,887 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.87it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.87it/s]
+{
+ "provenance": {
+  "started_at_utc": "2026-11-28T00:28:00.598827+00:00",
+  "git": {
+   "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+   "dirty": false
+  },
+  "environment": {
+   "python": "3.11.9",
+   "torch": "2.14.1+cu130",
+   "transformers": "5.20.0",
+   "device": "cuda:0",
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "inputs": {
+   "corpus": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+    "bytes": 16000332,
+    "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+   },
+   "heldout": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+    "bytes": 387995,
+    "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+   },
+   "english": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+    "bytes": 126287,
+    "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+   }
+  }
+ },
+ "tokens_seen": 7008256,
+ "bpb_tel_before": 1.4351669985840652,
+ "bpb_eng_before": 1.2602687887327881,
+ "seconds": 1821.6322176456451,
+ "bytes_seen": 13073410,
+ "train_bytes_per_token": 1.8654299950626334,
+ "epochs": 0.8152714494177908,
+ "bpb_tel_after": 1.1048747712182894,
+ "bpb_eng_after": 2.319151130275093
+}

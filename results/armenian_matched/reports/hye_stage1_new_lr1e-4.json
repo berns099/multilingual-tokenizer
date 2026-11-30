@@ -1,0 +1,61 @@
+{
+ "args": {
+  "ckpt": "C:\\tokpremium-3080\\run\\checkpoints\\hye_Armn_4096_meaninit",
+  "first_new": 151669,
+  "trainable": "new",
+  "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_new_lr1e-4",
+  "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+  "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+  "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+  "tokens": 2000000.0,
+  "seq_len": 256,
+  "batch": 16,
+  "micro_batch": 4,
+  "order": "sequential",
+  "lr": 0.0001,
+  "eval_docs": 100,
+  "seed": 0,
+  "save_every": 100
+ },
+ "provenance": {
+  "started_at_utc": "2026-11-27T23:59:17.072739+00:00",
+  "git": {
+   "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+   "dirty": false
+  },
+  "environment": {
+   "python": "3.11.9",
+   "torch": "2.14.1+cu130",
+   "transformers": "5.20.0",
+   "device": "cuda:0",
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "inputs": {
+   "corpus": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+    "bytes": 16000332,
+    "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+   },
+   "heldout": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+    "bytes": 387995,
+    "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+   },
+   "english": {
+    "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+    "bytes": 126287,
+    "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+   }
+  }
+ },
+ "tokens_seen": 1998848,
+ "bpb_tel_before": 1.88737186904396,
+ "bpb_eng_before": 1.260614144720628,
+ "seconds": 539.5483124256134,
+ "bytes_seen": 13075741,
+ "train_bytes_per_token": 6.541638776314112,
+ "epochs": 0.8057791537667699,
+ "bpb_tel_after": 1.431239832416522,
+ "bpb_eng_after": 1.2605338553070973,
+ "old_rows_unchanged": true
+}

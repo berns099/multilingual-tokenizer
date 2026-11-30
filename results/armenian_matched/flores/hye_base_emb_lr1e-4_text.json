@@ -1,0 +1,163 @@
+{
+ "hye_base_emb_lr1e-4_text": {
+  "bpb_target": 1.1591160972891221,
+  "bpb_english": 1.410404199867,
+  "tokens_target": 139222,
+  "tokens_english": 26255,
+  "repetition_target": 0.06666666666666668,
+  "repetition_target_stats": {
+   "mean": 0.06666666666666668,
+   "median": 0.03508771929824561,
+   "p90": 0.21052631578947367,
+   "max": 0.21052631578947367
+  },
+  "n_prompts_target": 5,
+  "repetition_english": 0.5894736842105264,
+  "repetition_english_stats": {
+   "mean": 0.5894736842105264,
+   "median": 0.6140350877192983,
+   "p90": 0.8596491228070176,
+   "max": 0.8596491228070176
+  },
+  "n_prompts_english": 5,
+  "generations": {
+   "target": [
+    {
+     "prompt": "Երկուշաբթի օրը Բժշկության Ստենֆորդի համալսարանի դպրոցի գիտնա",
+     "continuation": "կանների հետ կարողացան անել առաջարկությունները անցնելու համար",
+     "repetition": 0.01754385964912286
+    },
+    {
+     "prompt": "Առաջատար հետազոտողները նշում են, որ սա կարող է բուժվող հիվան",
+     "continuation": "դների համար առաջարկել այն հարցեր, որոնք կարող են անհամարձակ ",
+     "repetition": 0.03508771929824561
+    },
+    {
+     "prompt": "Տեղական ժամանակով 9:30 (02:30` ունիվերսալ ժամային գոտի) JAS ",
+     "continuation": "հայտարարումների համար համապատասխան համարձակությունների համար",
+     "repetition": 0.21052631578947367
+    },
+    {
+     "prompt": "Օդաչուն ջոկատի հրամանատար Դայլոկրիտ Պատավին էր:",
+     "continuation": " Այս հրամանատարը հայտնացրել է, որ այդ դայլոկրիտ պատավին էր ա",
+     "repetition": 0.0
+    },
+    {
+     "prompt": "Տեղական լրատվամիջոցները հայտնում են, որ օդանավակայանի մի հրդ",
+     "continuation": "ժարկությունը կարող է անհանգարել այն հարցեր, որոնք կարող են ա",
+     "repetition": 0.07017543859649122
+    }
+   ],
+   "english": [
+    {
+     "prompt": "On Monday, scientists from the Stanford University School of",
+     "continuation": " Science and Technology (SST) have developed a new kind of 3D-printed structure that can be used to create a 3D-printed model of a human heart. This model can be used to test the heart's structure and function, and it can also be used to study the",
+     "repetition": 0.052631578947368474
+    },
+    {
+     "prompt": "Lead researchers say this may bring early detection of cance",
+     "continuation": "...  2016-06-19 16:15:00  2016-06-19 16:15:00  2016-06-19 16:1",
+     "repetition": 0.6140350877192983
+    },
+    {
+     "prompt": "The JAS 39C Gripen crashed onto a runway at around 9:30 am l",
+     "continuation": " 10:00 am, 10:00 am, 10:00 am, 10:00 am, 10:00 am, 10:00 am, 10:00 am, 10:",
+     "repetition": 0.8596491228070176
+    },
+    {
+     "prompt": "The pilot was identified as Squadron Leader Dilokrit Pattave",
+     "continuation": ", who was the 10th in the 10th Air Force. 10th Air Force was the 10th Air Force, 10th Air Force, 10th Air Force, 10th Air Force, 10th Air Force,",
+     "repetition": 0.6140350877192983
+    },
+    {
+     "prompt": "Local media reports an airport fire vehicle rolled over whil",
+     "continuation": "...  19:15:00  19:15:00  19:15:00  19:15:00  19:15:00  19:15:0",
+     "repetition": 0.8070175438596492
+    }
+   ]
+  },
+  "checkpoint": {
+   "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-4_text",
+   "path": "C:/tokpremium-3080/run/checkpoints/hye_base_emb_lr1e-4_text",
+   "files": {
+    "model.safetensors": {
+     "bytes": 1192135096,
+     "sha256": "7f01deaf59e2d377d1b5b36fefe8203484b6cfbff9732156143e9e9853046748"
+    },
+    "config.json": {
+     "bytes": 1480,
+     "sha256": "24107b214f2b6fd20f52f369d7707fb9d0e7cac9ad6ce83397052420531180df"
+    },
+    "tokenizer.json": {
+     "bytes": 11422654,
+     "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+   },
+   "training_report": {
+    "sha256": "6562ce98a96c77d33fdad27547c786c529ee02d89bc78441660e7499d54a09cb",
+    "args": {
+     "model": "Qwen/Qwen3-0.6B",
+     "trainable": "emb",
+     "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-4_text",
+     "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+     "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+     "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+     "tokens": 7009505.0,
+     "seq_len": 256,
+     "batch": 16,
+     "micro_batch": 4,
+     "order": "sequential",
+     "lr": 0.0001,
+     "eval_docs": 100,
+     "seed": 0,
+     "save_every": 100
+    },
+    "provenance": {
+     "started_at_utc": "2026-11-28T01:23:34.053389+00:00",
+     "git": {
+      "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+      "dirty": false
+     },
+     "environment": {
+      "python": "3.11.9",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.20.0",
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 3080"
+     },
+     "inputs": {
+      "corpus": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+       "bytes": 16000332,
+       "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+      },
+      "heldout": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+       "bytes": 387995,
+       "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+      },
+      "english": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+       "bytes": 126287,
+       "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+      }
+     }
+    }
+   }
+  },
+  "evaluated_with": {
+   "evaluated_at_utc": "2026-11-28T01:54:40.570226+00:00",
+   "git": {
+    "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+    "dirty": false
+   },
+   "environment": {
+    "python": "3.11.9",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080"
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+run,lr,trainable,tokens_seen,bytes_seen,epochs,hye_bpb_before,hye_bpb_after,eng_bpb_before,eng_bpb_after,train_hours,gpu,commit,chosen_lr
+hye_base_emb_lr1e-3,0.001,emb,1998848,3728711,0.233,1.4352,1.125,1.2603,1.952,0.147,NVIDIA GeForce RTX 3080,f376b71b4ccacaf919cf2b8748f920f28eb51655,True
+hye_base_emb_lr1e-3_text,0.001,emb,7008256,13073410,0.815,1.4352,1.1049,1.2603,2.3192,0.506,NVIDIA GeForce RTX 3080,f376b71b4ccacaf919cf2b8748f920f28eb51655,True
+hye_base_emb_lr1e-4,0.0001,emb,1998848,3728711,0.233,1.4352,1.1645,1.2603,1.3088,0.147,NVIDIA GeForce RTX 3080,f376b71b4ccacaf919cf2b8748f920f28eb51655,False
+hye_base_emb_lr1e-4_text,0.0001,emb,7008256,13073410,0.815,1.4352,1.1125,1.2603,1.411,0.51,NVIDIA GeForce RTX 3080,f376b71b4ccacaf919cf2b8748f920f28eb51655,True
+hye_stage1_emb_lr1e-3,0.001,emb,1998848,13075741,0.806,1.8874,1.028,1.2606,1.9465,0.148,NVIDIA GeForce RTX 3080,f376b71b4ccacaf919cf2b8748f920f28eb51655,True
+hye_stage1_emb_lr1e-4,0.0001,emb,1998848,13075741,0.806,1.8874,1.3226,1.2606,1.3381,0.148,NVIDIA GeForce RTX 3080,f376b71b4ccacaf919cf2b8748f920f28eb51655,False
+hye_stage1_new_lr1e-3,0.001,new,1998848,13075741,0.806,1.8874,1.133,1.2606,1.2607,0.15,NVIDIA GeForce RTX 3080,f376b71b4ccacaf919cf2b8748f920f28eb51655,True
+hye_stage1_new_lr1e-4,0.0001,new,1998848,13075741,0.806,1.8874,1.4312,1.2606,1.2605,0.15,NVIDIA GeForce RTX 3080,f376b71b4ccacaf919cf2b8748f920f28eb51655,False

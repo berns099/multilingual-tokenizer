@@ -1,0 +1,164 @@
+{
+ "hye_stage1_emb_lr1e-4": {
+  "bpb_target": 1.3685030135825786,
+  "bpb_english": 1.3379750422955763,
+  "tokens_target": 39009,
+  "tokens_english": 26255,
+  "repetition_target": 0.543859649122807,
+  "repetition_target_stats": {
+   "mean": 0.543859649122807,
+   "median": 0.8421052631578947,
+   "p90": 0.9649122807017544,
+   "max": 0.9649122807017544
+  },
+  "n_prompts_target": 5,
+  "repetition_english": 0.34385964912280703,
+  "repetition_english_stats": {
+   "mean": 0.34385964912280703,
+   "median": 0.07017543859649122,
+   "p90": 0.8947368421052632,
+   "max": 0.8947368421052632
+  },
+  "n_prompts_english": 5,
+  "generations": {
+   "target": [
+    {
+     "prompt": "Երկուշաբթի օրը Բժշկության Ստենֆորդի համալսարանի դպրոցի գիտնա",
+     "continuation": " և 2018 թ.թ. 10-ին 12-ին 13-ին 14-ին 15-ին 16-ին 17-ին 18-ին 19-ին 20-ին 21-ին 22-ին 2",
+     "repetition": 0.0
+    },
+    {
+     "prompt": "Առաջատար հետազոտողները նշում են, որ սա կարող է բուժվող հիվան",
+     "continuation": ", որ 100000000000000000000000000000000000000000000000000000000",
+     "repetition": 0.9122807017543859
+    },
+    {
+     "prompt": "Տեղական ժամանակով 9:30 (02:30` ունիվերսալ ժամային գոտի) JAS ",
+     "continuation": "100000000000000000000000000000000000000000000000000000000000",
+     "repetition": 0.9649122807017544
+    },
+    {
+     "prompt": "Օդաչուն ջոկատի հրամանատար Դայլոկրիտ Պատավին էր:",
+     "continuation": "<|endoftext|>",
+     "repetition": 0.0
+    },
+    {
+     "prompt": "Տեղական լրատվամիջոցները հայտնում են, որ օդանավակայանի մի հրդ",
+     "continuation": "ականշում է, որ 10000000000000000000000000000000000000000000000000000",
+     "repetition": 0.8421052631578947
+    }
+   ],
+   "english": [
+    {
+     "prompt": "On Monday, scientists from the Stanford University School of",
+     "continuation": " Science have developed a new kind of 3D-printed micro-robot that can be used to perform a variety of tasks, including the delivery of medical supplies to patients. This new kind of micro-robot is called the \"Xiaoyu\" (Xiaoyu). The Xia",
+     "repetition": 0.01754385964912286
+    },
+    {
+     "prompt": "Lead researchers say this may bring early detection of cance",
+     "continuation": "... 1999-01-01 00:00:00 1999-01-01 00:00:00 1999-01-01 00:00:0",
+     "repetition": 0.6666666666666667
+    },
+    {
+     "prompt": "The JAS 39C Gripen crashed onto a runway at around 9:30 am l",
+     "continuation": " 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999,",
+     "repetition": 0.8947368421052632
+    },
+    {
+     "prompt": "The pilot was identified as Squadron Leader Dilokrit Pattave",
+     "continuation": ", who was born on 15th April 1950 in the city of Kavli, in the Republic of Kavli. He was a decorated Air Force, with 1999, 2000, 2001, 20",
+     "repetition": 0.07017543859649122
+    },
+    {
+     "prompt": "Local media reports an airport fire vehicle rolled over whil",
+     "continuation": " the fire was on the way to the fire station. 1.5 million people were injured. 2. The fire station was on the 15th floor of a building. 3. The fire station was 150 meters from the fire station. 4. The fire",
+     "repetition": 0.07017543859649122
+    }
+   ]
+  },
+  "checkpoint": {
+   "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_emb_lr1e-4",
+   "path": "C:/tokpremium-3080/run/checkpoints/hye_stage1_emb_lr1e-4",
+   "files": {
+    "model.safetensors": {
+     "bytes": 1199976896,
+     "sha256": "8570780f6360e1c7ad30bc7155832ae4dfdf1dd88273fd0ceab2ec7e83ddca82"
+    },
+    "config.json": {
+     "bytes": 1480,
+     "sha256": "75cb6b48266c61e155be1a87ac5ec5433f32a0b5e0ce9601e2a30c2265be25ed"
+    },
+    "tokenizer.json": {
+     "bytes": 11830400,
+     "sha256": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f"
+    }
+   },
+   "training_report": {
+    "sha256": "b610ed7be0ed5056eead7beda89a29548278b6fa00d2ecad780665a1fff33f21",
+    "args": {
+     "ckpt": "C:\\tokpremium-3080\\run\\checkpoints\\hye_Armn_4096_meaninit",
+     "first_new": 151669,
+     "trainable": "emb",
+     "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_stage1_emb_lr1e-4",
+     "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+     "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+     "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+     "tokens": 2000000.0,
+     "seq_len": 256,
+     "batch": 16,
+     "micro_batch": 4,
+     "order": "sequential",
+     "lr": 0.0001,
+     "eval_docs": 100,
+     "seed": 0,
+     "save_every": 100
+    },
+    "provenance": {
+     "started_at_utc": "2026-11-28T00:08:51.240363+00:00",
+     "git": {
+      "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+      "dirty": false
+     },
+     "environment": {
+      "python": "3.11.9",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.20.0",
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 3080"
+     },
+     "inputs": {
+      "corpus": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+       "bytes": 16000332,
+       "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+      },
+      "heldout": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+       "bytes": 387995,
+       "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+      },
+      "english": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+       "bytes": 126287,
+       "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+      }
+     }
+    }
+   }
+  },
+  "evaluated_with": {
+   "evaluated_at_utc": "2026-11-28T01:03:23.936299+00:00",
+   "git": {
+    "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+    "dirty": false
+   },
+   "environment": {
+    "python": "3.11.9",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080"
+   }
+  }
+ }
+}

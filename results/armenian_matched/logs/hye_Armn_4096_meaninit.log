@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 38/311 [00:00<00:00, 345.16it/s]Loading weights:  26%|██▌       | 81/311 [00:00<00:00, 369.75it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1310.90it/s]
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.60it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.60it/s]
+saved C:\tokpremium-3080\run\checkpoints\hye_Armn_4096_meaninit: rows 151936 -> 155765, tied=True, new=4096, hidden=1024

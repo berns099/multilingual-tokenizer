@@ -1,0 +1,151 @@
+{
+ "quick": false,
+ "commit": "a972ccaf12a934d0a88c37c06928f4de5211abcd",
+ "passed": true,
+ "checks": [
+  {
+   "check": "Python imports the merged code",
+   "got": true,
+   "want": true,
+   "ok": true
+  },
+  {
+   "check": "it is the merged commit, with no changes",
+   "got": [
+    "a972ccaf12a934d0a88c37c06928f4de5211abcd",
+    false
+   ],
+   "want": [
+    "a972ccaf12a934d0a88c37c06928f4de5211abcd",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "heldout.txt is the file the runs used",
+   "got": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8",
+   "want": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8",
+   "ok": true
+  },
+  {
+   "check": "english.txt is the file the runs used",
+   "got": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a",
+   "want": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a",
+   "ok": true
+  },
+  {
+   "check": "held-out documents scored",
+   "got": 100,
+   "want": 100,
+   "ok": true
+  },
+  {
+   "check": "English sentences scored (--english-docs 1000)",
+   "got": 997,
+   "want": 997,
+   "ok": true
+  },
+  {
+   "check": "stock Qwen3-0.6B: held-out Armenian",
+   "got": 1.4351669985840652,
+   "want": 1.4351669985840652,
+   "ok": true
+  },
+  {
+   "check": "stock Qwen3-0.6B: FLORES English, all 997",
+   "got": 1.2602687887327881,
+   "want": 1.2602687887327881,
+   "ok": true
+  },
+  {
+   "check": "extended, before training: held-out Armenian",
+   "got": 1.88737186904396,
+   "want": 1.88737186904396,
+   "ok": true
+  },
+  {
+   "check": "extended, before training: FLORES English, all 997",
+   "got": 1.260614144720628,
+   "want": 1.260614144720628,
+   "ok": true
+  },
+  {
+   "check": "evaluate.py finished",
+   "got": 0,
+   "want": 0,
+   "ok": true
+  },
+  {
+   "check": "stock: FLORES Armenian",
+   "got": 1.538235767034446,
+   "want": 1.538235767034446,
+   "ok": true
+  },
+  {
+   "check": "stock: FLORES English",
+   "got": 1.2587815371700455,
+   "want": 1.2587815371700455,
+   "ok": true
+  },
+  {
+   "check": "stock: token counts",
+   "got": [
+    139222,
+    26255
+   ],
+   "want": [
+    139222,
+    26255
+   ],
+   "ok": true
+  },
+  {
+   "check": "stock: same model file as the stored result",
+   "got": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+   "want": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+   "ok": true
+  },
+  {
+   "check": "stock: result carries both identity blocks",
+   "got": true,
+   "want": true,
+   "ok": true
+  },
+  {
+   "check": "hye_stage1_new_lr1e-3: FLORES Armenian",
+   "got": 1.2246061283874885,
+   "want": 1.2246061283874885,
+   "ok": true
+  },
+  {
+   "check": "hye_stage1_new_lr1e-3: FLORES English",
+   "got": 1.2591804755998384,
+   "want": 1.2591804755998384,
+   "ok": true
+  },
+  {
+   "check": "hye_stage1_new_lr1e-3: token counts",
+   "got": [
+    39009,
+    26255
+   ],
+   "want": [
+    39009,
+    26255
+   ],
+   "ok": true
+  },
+  {
+   "check": "hye_stage1_new_lr1e-3: same model file as the stored result",
+   "got": "1ec941aadc067acf3e329ca1a138ad21ff7f4f3c8c98bf8ec09fb19b335856bf",
+   "want": "1ec941aadc067acf3e329ca1a138ad21ff7f4f3c8c98bf8ec09fb19b335856bf",
+   "ok": true
+  },
+  {
+   "check": "hye_stage1_new_lr1e-3: result carries both identity blocks",
+   "got": true,
+   "want": true,
+   "ok": true
+  }
+ ]
+}

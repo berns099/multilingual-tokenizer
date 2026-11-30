@@ -1,0 +1,163 @@
+{
+ "hye_base_emb_lr1e-3": {
+  "bpb_target": 1.1517925354447203,
+  "bpb_english": 1.9493179304257247,
+  "tokens_target": 139222,
+  "tokens_english": 26255,
+  "repetition_target": 0.18596491228070178,
+  "repetition_target_stats": {
+   "mean": 0.18596491228070178,
+   "median": 0.10526315789473684,
+   "p90": 0.4385964912280702,
+   "max": 0.4385964912280702
+  },
+  "n_prompts_target": 5,
+  "repetition_english": 0.9017543859649123,
+  "repetition_english_stats": {
+   "mean": 0.9017543859649123,
+   "median": 0.9473684210526316,
+   "p90": 0.9649122807017544,
+   "max": 0.9649122807017544
+  },
+  "n_prompts_english": 5,
+  "generations": {
+   "target": [
+    {
+     "prompt": "Երկուշաբթի օրը Բժշկության Ստենֆորդի համալսարանի դպրոցի գիտնա",
+     "continuation": "կանները համապատասխան անձնական համար անցկացրել են առաջարկել ա",
+     "repetition": 0.03508771929824561
+    },
+    {
+     "prompt": "Առաջատար հետազոտողները նշում են, որ սա կարող է բուժվող հիվան",
+     "continuation": "դական համար առաջարկ անդամ անդամների համար առաջարկ անդամների ",
+     "repetition": 0.4385964912280702
+    },
+    {
+     "prompt": "Տեղական ժամանակով 9:30 (02:30` ունիվերսալ ժամային գոտի) JAS ",
+     "continuation": "կարող է արտահայտել այն տեղեկատվություն, որ այն համարվում է ա",
+     "repetition": 0.052631578947368474
+    },
+    {
+     "prompt": "Օդաչուն ջոկատի հրամանատար Դայլոկրիտ Պատավին էր:",
+     "continuation": " Այս հրամանատարը համարվում էր այն համարում որ այն համարում է",
+     "repetition": 0.29824561403508776
+    },
+    {
+     "prompt": "Տեղական լրատվամիջոցները հայտնում են, որ օդանավակայանի մի հրդ",
+     "continuation": "ի համար կարող է անհանգուցել այն հարցեր, որոնք կարող են անհար",
+     "repetition": 0.10526315789473684
+    }
+   ],
+   "english": [
+    {
+     "prompt": "On Monday, scientists from the Stanford University School of",
+     "continuation": " California Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press Press",
+     "repetition": 0.9649122807017544
+    },
+    {
+     "prompt": "Lead researchers say this may bring early detection of cance",
+     "continuation": ", but it is not always true. 100% 100% 100% 100% 100% 100% 100% 100% 100% 100% 1",
+     "repetition": 0.7719298245614035
+    },
+    {
+     "prompt": "The JAS 39C Gripen crashed onto a runway at around 9:30 am l",
+     "continuation": " 10:15 am, 10:15 am, 10:15 am, 10:15 am, 10:15 am, 10:15 am, 10:15 am, 10:",
+     "repetition": 0.8596491228070176
+    },
+    {
+     "prompt": "The pilot was identified as Squadron Leader Dilokrit Pattave",
+     "continuation": " 10000000000000000000000000000000000000000000000000000000000",
+     "repetition": 0.9473684210526316
+    },
+    {
+     "prompt": "Local media reports an airport fire vehicle rolled over whil",
+     "continuation": " 11111111111111111111111111111111111111111111111111111111111",
+     "repetition": 0.9649122807017544
+    }
+   ]
+  },
+  "checkpoint": {
+   "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-3",
+   "path": "C:/tokpremium-3080/run/checkpoints/hye_base_emb_lr1e-3",
+   "files": {
+    "model.safetensors": {
+     "bytes": 1192135096,
+     "sha256": "0aea54501ac105df7aab067b7980bc96cb2e21f3802834c28e085d84663e1f9b"
+    },
+    "config.json": {
+     "bytes": 1480,
+     "sha256": "24107b214f2b6fd20f52f369d7707fb9d0e7cac9ad6ce83397052420531180df"
+    },
+    "tokenizer.json": {
+     "bytes": 11422654,
+     "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+   },
+   "training_report": {
+    "sha256": "cf91da78fc2980c9896d20d2c2ca1720805a02fc12e14f0cae32b49558856aed",
+    "args": {
+     "model": "Qwen/Qwen3-0.6B",
+     "trainable": "emb",
+     "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-3",
+     "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+     "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+     "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+     "tokens": 2000000.0,
+     "seq_len": 256,
+     "batch": 16,
+     "micro_batch": 4,
+     "order": "sequential",
+     "lr": 0.001,
+     "eval_docs": 100,
+     "seed": 0,
+     "save_every": 100
+    },
+    "provenance": {
+     "started_at_utc": "2026-11-27T23:49:43.258686+00:00",
+     "git": {
+      "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+      "dirty": false
+     },
+     "environment": {
+      "python": "3.11.9",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.20.0",
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 3080"
+     },
+     "inputs": {
+      "corpus": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+       "bytes": 16000332,
+       "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+      },
+      "heldout": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+       "bytes": 387995,
+       "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+      },
+      "english": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+       "bytes": 126287,
+       "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+      }
+     }
+    }
+   }
+  },
+  "evaluated_with": {
+   "evaluated_at_utc": "2026-11-28T00:59:38.839016+00:00",
+   "git": {
+    "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+    "dirty": false
+   },
+   "environment": {
+    "python": "3.11.9",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080"
+   }
+  }
+ }
+}

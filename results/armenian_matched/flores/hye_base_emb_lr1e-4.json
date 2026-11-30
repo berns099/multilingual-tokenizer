@@ -1,0 +1,163 @@
+{
+ "hye_base_emb_lr1e-4": {
+  "bpb_target": 1.2278184552265927,
+  "bpb_english": 1.308618925285527,
+  "tokens_target": 139222,
+  "tokens_english": 26255,
+  "repetition_target": 0.28421052631578947,
+  "repetition_target_stats": {
+   "mean": 0.28421052631578947,
+   "median": 0.1228070175438597,
+   "p90": 0.7894736842105263,
+   "max": 0.7894736842105263
+  },
+  "n_prompts_target": 5,
+  "repetition_english": 0.5719298245614035,
+  "repetition_english_stats": {
+   "mean": 0.5719298245614035,
+   "median": 0.736842105263158,
+   "p90": 0.8947368421052632,
+   "max": 0.8947368421052632
+  },
+  "n_prompts_english": 5,
+  "generations": {
+   "target": [
+    {
+     "prompt": "Երկուշաբթի օրը Բժշկության Ստենֆորդի համալսարանի դպրոցի գիտնա",
+     "continuation": "կանները համապատասխան անձանց համար անձանց անձանց անձանց անձան",
+     "repetition": 0.42105263157894735
+    },
+    {
+     "prompt": "Առաջատար հետազոտողները նշում են, որ սա կարող է բուժվող հիվան",
+     "continuation": "դների համար առաջարկություն կարող է կատարել այն համարձակ համա",
+     "repetition": 0.08771929824561409
+    },
+    {
+     "prompt": "Տեղական ժամանակով 9:30 (02:30` ունիվերսալ ժամային գոտի) JAS ",
+     "continuation": "համար համարձակ համարձակ համարձակ համարձակ համարձակ համարձակ ",
+     "repetition": 0.7894736842105263
+    },
+    {
+     "prompt": "Օդաչուն ջոկատի հրամանատար Դայլոկրիտ Պատավին էր:",
+     "continuation": " Այս հրամանատարը համարվում է այն դեպքում, երբ հարավ արտահայտ",
+     "repetition": 0.0
+    },
+    {
+     "prompt": "Տեղական լրատվամիջոցները հայտնում են, որ օդանավակայանի մի հրդ",
+     "continuation": "ի համար կարող են անհրաժեշտ կարողություններ կազմել այն համարձ",
+     "repetition": 0.1228070175438597
+    }
+   ],
+   "english": [
+    {
+     "prompt": "On Monday, scientists from the Stanford University School of",
+     "continuation": " Science and Engineering have developed a new kind of 3D-printed structure that can be used to create a 3D-printed model of a human heart. This model is not only a 3D-printed heart model, but also a 3D-printed heart model with a special",
+     "repetition": 0.17543859649122806
+    },
+    {
+     "prompt": "Lead researchers say this may bring early detection of cance",
+     "continuation": "... but there are some problems with the study. The study was conducted in a small number of hospitals in a particular region of the country. The study was not a large-scale study. The study was not a randomized controlled trial. The study was not a double-blind study. The study was not a",
+     "repetition": 0.21052631578947367
+    },
+    {
+     "prompt": "The JAS 39C Gripen crashed onto a runway at around 9:30 am l",
+     "continuation": ". 10:00 am, 10:00 am, 10:00 am, 10:00 am, 10:00 am, 10:00 am, 10:00 am, 10",
+     "repetition": 0.8421052631578947
+    },
+    {
+     "prompt": "The pilot was identified as Squadron Leader Dilokrit Pattave",
+     "continuation": ", who was the 10th in the order of the 1000000000000000000000000000000000000000000000",
+     "repetition": 0.736842105263158
+    },
+    {
+     "prompt": "Local media reports an airport fire vehicle rolled over whil",
+     "continuation": "... - 10-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-",
+     "repetition": 0.8947368421052632
+    }
+   ]
+  },
+  "checkpoint": {
+   "spec": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-4",
+   "path": "C:/tokpremium-3080/run/checkpoints/hye_base_emb_lr1e-4",
+   "files": {
+    "model.safetensors": {
+     "bytes": 1192135096,
+     "sha256": "06c7d3b5f1951e8c6bd185d002860efedca0c423011a3aefcaf7a56b568f9d64"
+    },
+    "config.json": {
+     "bytes": 1480,
+     "sha256": "24107b214f2b6fd20f52f369d7707fb9d0e7cac9ad6ce83397052420531180df"
+    },
+    "tokenizer.json": {
+     "bytes": 11422654,
+     "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+   },
+   "training_report": {
+    "sha256": "d447466706bafe820e114e41cf36af2637b001749fa02360df2ab03087bcd7e4",
+    "args": {
+     "model": "Qwen/Qwen3-0.6B",
+     "trainable": "emb",
+     "out": "C:\\tokpremium-3080\\run\\checkpoints\\hye_base_emb_lr1e-4",
+     "corpus": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+     "heldout": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+     "english": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+     "tokens": 2000000.0,
+     "seq_len": 256,
+     "batch": 16,
+     "micro_batch": 4,
+     "order": "sequential",
+     "lr": 0.0001,
+     "eval_docs": 100,
+     "seed": 0,
+     "save_every": 100
+    },
+    "provenance": {
+     "started_at_utc": "2026-11-28T00:18:26.150040+00:00",
+     "git": {
+      "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+      "dirty": false
+     },
+     "environment": {
+      "python": "3.11.9",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.20.0",
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 3080"
+     },
+     "inputs": {
+      "corpus": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\train.txt",
+       "bytes": 16000332,
+       "sha256": "6f00b2d852a8400530e12ebe405a17df0006e403aa7aaad426346d477104b6d6"
+      },
+      "heldout": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\heldout.txt",
+       "bytes": 387995,
+       "sha256": "39f485179fcecfdc2c067341aefb95ca996aca447b81e9bb594f19ae074989b8"
+      },
+      "english": {
+       "path": "C:\\tokpremium-3080\\multilingual-tokenizer\\data\\train\\hye_Armn\\english.txt",
+       "bytes": 126287,
+       "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a"
+      }
+     }
+    }
+   }
+  },
+  "evaluated_with": {
+   "evaluated_at_utc": "2026-11-28T01:02:38.228098+00:00",
+   "git": {
+    "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+    "dirty": false
+   },
+   "environment": {
+    "python": "3.11.9",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080"
+   }
+  }
+ }
+}

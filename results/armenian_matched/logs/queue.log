@@ -1,0 +1,27 @@
+2026-11-27 15:30:11  start hye_Armn_4096_meaninit (attempt 1)
+2026-11-27 15:30:26  done  hye_Armn_4096_meaninit in 0.00 h
+2026-11-27 15:30:26  all jobs finished
+2026-11-27 15:30:29  start hye_stage1_new_lr1e-3 (attempt 1)
+2026-11-27 15:40:01  done  hye_stage1_new_lr1e-3 in 0.16 h
+2026-11-27 15:40:01  all jobs finished
+2026-11-27 15:40:03  start hye_stage1_emb_lr1e-3 (attempt 1)
+2026-11-27 15:49:35  done  hye_stage1_emb_lr1e-3 in 0.16 h
+2026-11-27 15:49:35  all jobs finished
+2026-11-27 15:49:37  start hye_base_emb_lr1e-3 (attempt 1)
+2026-11-27 15:59:09  done  hye_base_emb_lr1e-3 in 0.16 h
+2026-11-27 15:59:09  all jobs finished
+2026-11-27 15:59:11  start hye_stage1_new_lr1e-4 (attempt 1)
+2026-11-27 16:08:43  done  hye_stage1_new_lr1e-4 in 0.16 h
+2026-11-27 16:08:43  all jobs finished
+2026-11-27 16:08:46  start hye_stage1_emb_lr1e-4 (attempt 1)
+2026-11-27 16:18:18  done  hye_stage1_emb_lr1e-4 in 0.16 h
+2026-11-27 16:18:18  all jobs finished
+2026-11-27 16:18:20  start hye_base_emb_lr1e-4 (attempt 1)
+2026-11-27 16:27:52  done  hye_base_emb_lr1e-4 in 0.16 h
+2026-11-27 16:27:52  all jobs finished
+2026-11-27 16:27:54  start hye_base_emb_lr1e-3_text (attempt 1)
+2026-11-27 16:58:46  done  hye_base_emb_lr1e-3_text in 0.51 h
+2026-11-27 16:58:46  all jobs finished
+2026-11-27 17:23:28  start hye_base_emb_lr1e-4_text (attempt 1)
+2026-11-27 17:54:34  done  hye_base_emb_lr1e-4_text in 0.52 h
+2026-11-27 17:54:34  all jobs finished

@@ -1,0 +1,112 @@
+{
+ "stock": {
+  "bpb_target": 1.538235767034446,
+  "bpb_english": 1.2587815371700455,
+  "tokens_target": 139222,
+  "tokens_english": 26255,
+  "repetition_target": 0.4105263157894737,
+  "repetition_target_stats": {
+   "mean": 0.4105263157894737,
+   "median": 0.4035087719298246,
+   "p90": 0.6491228070175439,
+   "max": 0.6491228070175439
+  },
+  "n_prompts_target": 5,
+  "repetition_english": 0.44912280701754387,
+  "repetition_english_stats": {
+   "mean": 0.44912280701754387,
+   "median": 0.4385964912280702,
+   "p90": 0.6842105263157895,
+   "max": 0.6842105263157895
+  },
+  "n_prompts_english": 5,
+  "generations": {
+   "target": [
+    {
+     "prompt": "Երկուշաբթի օրը Բժշկության Ստենֆորդի համալսարանի դպրոցի գիտնա",
+     "continuation": "կան աշխատանքների առանձ անդամների անդամների անդամների անդամնե",
+     "repetition": 0.49122807017543857
+    },
+    {
+     "prompt": "Առաջատար հետազոտողները նշում են, որ սա կարող է բուժվող հիվան",
+     "continuation": "ասանը անական անական համար անական համար անական համար անական հ",
+     "repetition": 0.6491228070175439
+    },
+    {
+     "prompt": "Տեղական ժամանակով 9:30 (02:30` ունիվերսալ ժամային գոտի) JAS ",
+     "continuation": "կարող է կարողանալ անական համար անական համար համարել անական հ",
+     "repetition": 0.4035087719298246
+    },
+    {
+     "prompt": "Օդաչուն ջոկատի հրամանատար Դայլոկրիտ Պատավին էր:",
+     "continuation": " Նա համարեց այն համարական համարային անդամի մակերակում անային",
+     "repetition": 0.1578947368421053
+    },
+    {
+     "prompt": "Տեղական լրատվամիջոցները հայտնում են, որ օդանավակայանի մի հրդ",
+     "continuation": "ի համար կարող են կարողանել անական համարել անական համարելու հ",
+     "repetition": 0.3508771929824561
+    }
+   ],
+   "english": [
+    {
+     "prompt": "On Monday, scientists from the Stanford University School of",
+     "continuation": " Science and the University of California, San Diego, and the University of Chicago have published a study that shows that the number of people who have been infected with the virus in the United States is increasing rapidly. The study says that the number of people who have been infected with the virus is increasing rapidly because",
+     "repetition": 0.17543859649122806
+    },
+    {
+     "prompt": "Lead researchers say this may bring early detection of cance",
+     "continuation": "\n... and early treatment of the disease. The study was conducted in the\n... of the country. The researchers used a new type of technology to\n... the disease. The study was conducted in the\n... of the country. The researchers used a new type of technology to\n... the disease",
+     "repetition": 0.4385964912280702
+    },
+    {
+     "prompt": "The JAS 39C Gripen crashed onto a runway at around 9:30 am l",
+     "continuation": ". 10, 2013, and the pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot, pilot, and pilot,",
+     "repetition": 0.6842105263157895
+    },
+    {
+     "prompt": "The pilot was identified as Squadron Leader Dilokrit Pattave",
+     "continuation": ", a former pilot of the Royal Air Force, who was born in 1950. He was a member of the Royal Air Force, and was a member of the Royal Air Force's Air Transport Command. He was a member of the Royal Air Force's Air Transport Command, and was",
+     "repetition": 0.33333333333333337
+    },
+    {
+     "prompt": "Local media reports an airport fire vehicle rolled over whil",
+     "continuation": " the fire department was still on the scene. The fire department was able to get to the scene quickly, but the fire department was still on the scene. The fire department was able to get to the scene quickly, but the fire department was still on the scene. The fire department was able to get",
+     "repetition": 0.6140350877192983
+    }
+   ]
+  },
+  "checkpoint": {
+   "spec": "Qwen/Qwen3-0.6B",
+   "hub_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+   "files": {
+    "model.safetensors": {
+     "bytes": 1503300328,
+     "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+    },
+    "config.json": {
+     "bytes": 726,
+     "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    },
+    "tokenizer.json": {
+     "bytes": 11422654,
+     "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+   }
+  },
+  "evaluated_with": {
+   "evaluated_at_utc": "2026-11-28T00:58:52.090597+00:00",
+   "git": {
+    "commit": "f376b71b4ccacaf919cf2b8748f920f28eb51655",
+    "dirty": false
+   },
+   "environment": {
+    "python": "3.11.9",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080"
+   }
+  }
+ }
+}
