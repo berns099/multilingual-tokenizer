@@ -44,13 +44,23 @@ def _args(tmp_path, out):
 
 
 @pytest.mark.parametrize("dev", DEVICES)
-def test_resume_matches_uninterrupted(tmp_path, dev):
+def test_resume_matches_uninterrupted(tmp_path, dev, monkeypatch):
     tok, cfg = _setup(tmp_path)
     first_new = 151000
+    # These are synthetic from-config weights, not the Hub model checkpoint.
+    initial = tmp_path / "initial"
+    original_checkpoint = common.provenance.checkpoint
+    def synthetic_checkpoint(path, model=None):
+        if str(path) == "Qwen/Qwen3-0.6B":
+            return original_checkpoint(initial)
+        return original_checkpoint(path, model)
+    monkeypatch.setattr(common.provenance, "checkpoint", synthetic_checkpoint)
 
     def make():
         torch.manual_seed(1)
         m = tf.AutoModelForCausalLM.from_config(cfg).to(dev)
+        if not initial.exists():
+            m.save_pretrained(initial)
         for p in m.parameters():
             p.requires_grad_(False)
         w = m.get_input_embeddings().weight

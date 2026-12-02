@@ -1,0 +1,169 @@
+{
+  "runtime": {
+    "recorded_at_utc": "2026-12-02T02:13:03.327071+00:00",
+    "git_commit": "0184b34e9d9c420a41da555081627517db6295d1",
+    "git_dirty": true,
+    "source_sha256": {
+      "src/tokpremium/__init__.py": "dd5d098ebd664fa57a037380e983d444ae7a9bdc4608ebbe41c90bd723f03531",
+      "src/tokpremium/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/tokpremium/data/flores.py": "f0825fd3b6132c70800d4033498cd77e52ffc6f7736cb63f54b9d90f08b7576c",
+      "src/tokpremium/survey/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/tokpremium/survey/aggregate.py": "c5aab22c9b3c534b88374cc0f9bacb5312b6a861d3968be27545ce3ac7c48b81",
+      "src/tokpremium/survey/figures.py": "e16c754c87f41d6e2e4861f0bb132e92bef9728514ad4a69fba2ad7f5cc4aa03",
+      "src/tokpremium/survey/metrics.py": "5bab7c25300222813a2b8d147a34bd27bb374d5f564ce62eb0e1d815d7f808e2",
+      "src/tokpremium/survey/run.py": "8df3e06c0341e2b699b383dfc0f52c40359535ae5e502536861576d6528276e2",
+      "src/tokpremium/survey/tokenization.py": "7e9444fdc421e1f9c2df1bf33eaa42e69c824a8cf35427d7a96ec7cc8ce4b5e1",
+      "src/tokpremium/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/tokpremium/train/baseline.py": "f6d5f91aebe5426628efc95bac65b8fad066bc69a09e7fe44097b25ad7f9cdc7",
+      "src/tokpremium/train/benchmark_decode.py": "a2d0fed8773a57a41257b1626fe6403f1c17f0f442b80b24a4f9e7a274bf8780",
+      "src/tokpremium/train/benchmark_inference.py": "43ffba3ee0e8a4255eacf562a4e66851333c1b7b2d1aa87396689ea73e679b39",
+      "src/tokpremium/train/common.py": "a2d51b40c83ec5baf3bc1e82d5648fc638a91fa567a595adf754344e1432f10f",
+      "src/tokpremium/train/evaluate.py": "36a6d5a25495ef7de29d093944947bd54cd50603ddd9b6306f41ab698cfe6de8",
+      "src/tokpremium/train/evaluate_belebele.py": "b6fc6fe09943a77ac06810e3f46779a6a7046af055f04762e6123f8fbf49c3cd",
+      "src/tokpremium/train/local_pipeline.py": "d4168f359b84e90f81f36f9c5927976f493297f1f403ca9e53a774f6c6dcb582",
+      "src/tokpremium/train/local_retrain.py": "2272120fa7aa411591fa5782d08c38c3872f59d1b557c9471757d6b6996a252b",
+      "src/tokpremium/train/provenance.py": "cb105ec4fab6a8ab985f8080eada3203240676930ffb329662d5886ab40479de",
+      "src/tokpremium/train/stage1.py": "5c5ae67257f564b4beddfb1099fafc7b9b6fdcb1064c7fa6aa0a5a480e879ab0",
+      "src/tokpremium/vocab/__init__.py": "ba54b88f67cce9835590fdc5c78ce5629008ed55a27eb620fbf7408bf7143d31",
+      "src/tokpremium/vocab/continue_bpe.py": "d3099c6d3646c646a5443885b361ca6720c375c905ec115c43825af8da654ca1",
+      "src/tokpremium/vocab/corpus.py": "3714d7c1dc8531de8bb7fdc5c57e4ac8c32bd45bd9717d13525059b4b91c76ab",
+      "src/tokpremium/vocab/decompose.py": "0694ce550e2769e062eafa3713c7b360535408f5a700aeeafc27a58d8a0a0ba3",
+      "src/tokpremium/vocab/init_embeddings.py": "0309308f2a1303dca21bbc9bacd2b3e489ac2cf31e3b97dfcef1229517e94857",
+      "src/tokpremium/vocab/measure.py": "bcf1d56a6ecc1f9ab74d3490deb74bca8fb7cac3e58c0aa28aadb3a0c7589c78",
+      "src/tokpremium/vocab/side_effects.py": "836a5b3530c485181f62c26c897d7ea717b333b5606daea9dc5068313e365a1a",
+      "configs/survey.yaml": "fce8d0cb48bc61c4388b262260b2348b5d8a83bae5433ff07a928d9d561b676e",
+      "configs/vocab.yaml": "90dda4350cbcf8887cc4319e70fd66375ca213827a9698616fdf23b09960a41f"
+    },
+    "python": "3.13.13",
+    "torch": "2.14.1",
+    "transformers": "5.20.2"
+  },
+  "arguments": {
+    "models": [
+      "stock=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+      "stock_stage1_emb=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+      "expanded_stage1_emb=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+      "stock_stage2_text=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_text",
+      "expanded_stage2_text=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text",
+      "stock_stage2_time=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time",
+      "expanded_stage2_time=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_time"
+    ],
+    "lang": "hye_Armn",
+    "out": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/results/armenian_v3/flores.json",
+    "n_prompts": 100
+  },
+  "models": {
+    "stock": {
+      "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+      "hub_revision": null,
+      "files": {
+        "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "checkpoint_id": "266f8396d69d1192d682e3213778f4c638743027f2b58b11a868218a3fb3fd85"
+    },
+    "stock_stage1_emb": {
+      "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+      "hub_revision": null,
+      "files": {
+        "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "config.json": "945b08e178f9430928db17c10e4b0df352bd3381993ea508e6d742ff369ee8ef",
+        "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+        "model.safetensors": "4adc407e3a0c903623729568a7fdcad0fb7b0d2bf4b3956624631302a010c2a4",
+        "progress.json": "7bcc6a53e7444870409561dc6078d420f8566b0c452bb181d483511c40c9de84",
+        "run.json": "d53b253df611eaf708e7b8ec4045aa77c48add63490aa7f3cad8f807a0ee616a",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "3ae7e95f9ff919e4cbd5a4ba36bf711305a513397c8ddb93cb165fb5322b7925"
+      },
+      "checkpoint_id": "763cce11452266a3ee5759ac281ce2e0d74f1125ee9e1d67ca0d9472972f9ebc"
+    },
+    "expanded_stage1_emb": {
+      "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+      "hub_revision": null,
+      "files": {
+        "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+        "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+        "model.safetensors": "acbee661a7bea2ac681084fb86618122cb3917a83b0285d11cad5d0a9957ee71",
+        "progress.json": "79af731adaa87f5a80ab83d06938838ac342c3a4767d9bf284c2a04546f00818",
+        "run.json": "f463b140cd74f437e7280b98756b81759fba215d21528735d1040377af61a756",
+        "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+        "tokenizer_config.json": "85f8e47ac1af002df9a39be6cf04acced8b57fc25ee650a0df558fc2386779f7"
+      },
+      "checkpoint_id": "e165f0c6304c1bb5649b459e4ed1bfe8cb2ccad37d3d42dc48955e2b40a88925"
+    },
+    "stock_stage2_text": {
+      "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_text",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_text",
+      "hub_revision": null,
+      "files": {
+        "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "config.json": "945b08e178f9430928db17c10e4b0df352bd3381993ea508e6d742ff369ee8ef",
+        "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+        "model.safetensors": "730c834509766ebffa566ade8dc3de1d063ffcba52007a114032d4537be100e6",
+        "progress.json": "69f75b3fca32f2eeb8910b65b6f0acd478ffcb6424647e365ac2c4bf987a6001",
+        "run.json": "0abc30450e016d6e3cca58b41c451f2280c70952abbc7d315816cc42d9d83ba7",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "3ae7e95f9ff919e4cbd5a4ba36bf711305a513397c8ddb93cb165fb5322b7925"
+      },
+      "checkpoint_id": "01bc29bbff8eb43937b1bbabdbcf9a6a669d7cbfa7997c65ef8a17742d760203"
+    },
+    "expanded_stage2_text": {
+      "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text",
+      "hub_revision": null,
+      "files": {
+        "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+        "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+        "model.safetensors": "1e6fa43155f5d6b853314fbb3659a3981d6e2d6f39c49bb49caa8a024658319f",
+        "progress.json": "3018c89416f468264622d230e40b372ee17b3a0fb0cd4d35e571ee296b0bbc76",
+        "run.json": "4a3fed43c1e639d70bde7b9aa521ac92b9aebcee0ece56e7b4ecd1d163e17453",
+        "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+        "tokenizer_config.json": "85f8e47ac1af002df9a39be6cf04acced8b57fc25ee650a0df558fc2386779f7"
+      },
+      "checkpoint_id": "a69a6e1fdbbcb43d239534f8f452582d4db7c079f69a60c952237a1e8e2ccee1"
+    },
+    "stock_stage2_time": {
+      "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time",
+      "hub_revision": null,
+      "files": {
+        "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "config.json": "945b08e178f9430928db17c10e4b0df352bd3381993ea508e6d742ff369ee8ef",
+        "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+        "model.safetensors": "ee385f45853d2f9a97585db6b52636adadcb860548ccd03454fb1083a2b81c37",
+        "progress.json": "d9fc4503aab764ab35b18c1b21e2e4ab19a9ee6c7ab1a3c907dbed32157a374e",
+        "run.json": "9bb78406385f93c78750cd64f5d8174c9127eb5620495492bf24eaefa06aaa57",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "3ae7e95f9ff919e4cbd5a4ba36bf711305a513397c8ddb93cb165fb5322b7925"
+      },
+      "checkpoint_id": "f4a94c53420168d2df5802b82b764399dff33a872ee08c42bd35923b364a60be"
+    },
+    "expanded_stage2_time": {
+      "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_time",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_time",
+      "hub_revision": null,
+      "files": {
+        "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+        "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+        "model.safetensors": "dc656c037d85093f3df92f640c00f1fa9174561ab65ff30f1f728bba72c7c022",
+        "progress.json": "f8098765dcac2aefbf506e5cc522ef63311096935a3f30c42551838a4acd727e",
+        "run.json": "6439caceb8099dbe5b5dfd30e72e14ddb79623795707ce019a9e46e9ced1a556",
+        "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+        "tokenizer_config.json": "85f8e47ac1af002df9a39be6cf04acced8b57fc25ee650a0df558fc2386779f7"
+      },
+      "checkpoint_id": "a05f76fcf8a08fb14db236790991890b0b169ee979d25329a066cbe7fa48130f"
+    }
+  },
+  "data_sha256": "f84a375c2129a12f6f313fb41b45fdcfcb5a5b26f54fb980c91397ba010761c0",
+  "result": {
+    "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/results/armenian_v3/flores.json",
+    "bytes": 466374,
+    "sha256": "120de4ca44bc29cdc8d91041990564a3675f90e92f8ecf7f0c2f4d8509718aff"
+  }
+}

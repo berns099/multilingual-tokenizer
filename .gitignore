@@ -41,3 +41,6 @@ results/vocab/**/tokenizer.json
 /checkpoints
 /data
 /.venv
+
+# Local analysis scratch; execution artifacts are under results/.
+/work/

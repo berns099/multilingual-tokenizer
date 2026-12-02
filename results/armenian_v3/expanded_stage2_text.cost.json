@@ -1,0 +1,29 @@
+{
+  "job": "expanded_stage2_text",
+  "command": [
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/.venv/bin/python",
+    "-m",
+    "tokpremium.train.local_retrain",
+    "train",
+    "--model",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+    "--manifest",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+    "--out",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text",
+    "--policy",
+    "all",
+    "--budget",
+    "text",
+    "--lr",
+    "2e-05",
+    "--seconds",
+    "1800.0",
+    "--save-every",
+    "250"
+  ],
+  "started_utc": "2026-12-01T18:23:20.500041+00:00",
+  "status": "completed",
+  "job_wall_seconds": 21944.074530832993,
+  "completed_utc": "2026-12-02T00:29:04.541573+00:00"
+}

@@ -1,0 +1,121 @@
+{
+  "benchmark": {
+    "lang": "hye_Armn",
+    "split": "dev",
+    "sentences": 100,
+    "warmup": 5,
+    "repeats": 20
+  },
+  "environment": {
+    "device": "mps",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "dtype": "bfloat16"
+  },
+  "models": {
+    "stock": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 15094,
+      "bytes_per_token": 1.8468928050881144,
+      "median_seconds": 10.472643062501447,
+      "p90_seconds": 10.491735083051026,
+      "tokens_per_second": 1441.2789503010824,
+      "bytes_per_second": 2661.8877234360193
+    },
+    "stock_stage1_emb": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 15094,
+      "bytes_per_token": 1.8468928050881144,
+      "median_seconds": 10.469465125002898,
+      "p90_seconds": 10.48004683299223,
+      "tokens_per_second": 1441.7164410771006,
+      "bytes_per_second": 2662.6957220025397
+    },
+    "expanded_stage1_emb": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 4442,
+      "bytes_per_token": 6.275776677172445,
+      "median_seconds": 5.160946749994764,
+      "p90_seconds": 5.164547083957586,
+      "tokens_per_second": 860.6947940326078,
+      "bytes_per_second": 5401.528314553581
+    },
+    "stock_stage2_text": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 15094,
+      "bytes_per_token": 1.8468928050881144,
+      "median_seconds": 10.487624145986047,
+      "p90_seconds": 10.512963582994416,
+      "tokens_per_second": 1439.2201503308986,
+      "bytes_per_second": 2658.085340583971
+    },
+    "expanded_stage2_text": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 4442,
+      "bytes_per_token": 6.275776677172445,
+      "median_seconds": 5.172726604010677,
+      "p90_seconds": 5.177132417040411,
+      "tokens_per_second": 858.7347331590834,
+      "bytes_per_second": 5389.227410237678
+    },
+    "stock_stage2_time": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 15094,
+      "bytes_per_token": 1.8468928050881144,
+      "median_seconds": 10.520155333506409,
+      "p90_seconds": 10.53453854197869,
+      "tokens_per_second": 1434.7696893719828,
+      "bytes_per_second": 2649.8658162596244
+    },
+    "expanded_stage2_time": {
+      "sentences": 100,
+      "input_bytes": 27877,
+      "input_tokens": 4442,
+      "bytes_per_token": 6.275776677172445,
+      "median_seconds": 5.187907249957789,
+      "p90_seconds": 5.195450874976814,
+      "tokens_per_second": 856.2219380533725,
+      "bytes_per_second": 5373.4576693187455
+    }
+  },
+  "comparisons": {
+    "stock_stage1_emb_vs_stock": {
+      "token_ratio": 1.0,
+      "prefill_time_ratio": 0.9996965486668854,
+      "bytes_per_second_ratio": 1.0003035434437773
+    },
+    "expanded_stage1_emb_vs_stock": {
+      "token_ratio": 0.29428912150523384,
+      "prefill_time_ratio": 0.492802697389177,
+      "bytes_per_second_ratio": 2.0292096721424366
+    },
+    "stock_stage2_text_vs_stock": {
+      "token_ratio": 1.0,
+      "prefill_time_ratio": 1.001430496904668,
+      "bytes_per_second_ratio": 0.9985715464936515
+    },
+    "expanded_stage2_text_vs_stock": {
+      "token_ratio": 0.29428912150523384,
+      "prefill_time_ratio": 0.4939275188831981,
+      "bytes_per_second_ratio": 2.0245885514965116
+    },
+    "stock_stage2_time_vs_stock": {
+      "token_ratio": 1.0,
+      "prefill_time_ratio": 1.0045367984682956,
+      "bytes_per_second_ratio": 0.9954836911149367
+    },
+    "expanded_stage2_time_vs_stock": {
+      "token_ratio": 0.29428912150523384,
+      "prefill_time_ratio": 0.4953770713845593,
+      "bytes_per_second_ratio": 2.0186642817461045
+    }
+  }
+}

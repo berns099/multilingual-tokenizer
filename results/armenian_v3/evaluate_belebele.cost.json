@@ -1,0 +1,23 @@
+{
+  "job": "evaluate_belebele",
+  "command": [
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/.venv/bin/python",
+    "-m",
+    "tokpremium.train.evaluate_belebele",
+    "stock=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "stock_stage1_emb=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+    "expanded_stage1_emb=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+    "stock_stage2_text=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_text",
+    "expanded_stage2_text=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text",
+    "stock_stage2_time=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time",
+    "expanded_stage2_time=/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_time",
+    "--out",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/results/armenian_v3/belebele.json",
+    "--lang",
+    "hye_Armn"
+  ],
+  "started_utc": "2026-12-02T03:58:13.293878+00:00",
+  "status": "completed",
+  "job_wall_seconds": 7057.317292083055,
+  "completed_utc": "2026-12-02T05:56:47.765095+00:00"
+}

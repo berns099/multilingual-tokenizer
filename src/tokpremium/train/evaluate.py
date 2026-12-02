@@ -25,7 +25,7 @@ import torch
 from transformers import AutoModelForCausalLM, PreTrainedTokenizerFast
 
 from ..data.flores import load_sentences
-from . import common
+from . import common, provenance
 
 
 def repetition_rate(ids: list[int], n: int = 4) -> float:
@@ -92,6 +92,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--n-prompts", type=int, default=5)
     args = ap.parse_args(argv)
+    execution = provenance.evaluation_record(args)
 
     if args.n_prompts <= 0:
         ap.error("--n-prompts must be positive")
@@ -117,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
             path,
             dtype=torch.bfloat16,
         ).to(dev)
+
+        execution["models"][name] = provenance.checkpoint(path, model)
 
         row = {
             "bpb_target": common.bits_per_byte(model, tok, target),
@@ -185,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
 
+    provenance.save_evaluation(out, execution, {"target": target, "english": english})
     print(f"wrote {out}", flush=True)
     return 0
 

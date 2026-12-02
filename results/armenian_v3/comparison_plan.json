@@ -1,0 +1,24 @@
+{
+  "stage1": {
+    "a": "stock_stage1_emb",
+    "b": "expanded_stage1_emb",
+    "identical_raw_text_order": true,
+    "segments": 12041,
+    "raw_bytes": 2097341
+  },
+  "stage2_matched_text": {
+    "a": "stock_stage2_text",
+    "b": "expanded_stage2_text",
+    "identical_raw_text_order": true,
+    "segments": 9004,
+    "raw_bytes": 1398373
+  },
+  "equal_time_total_training_seconds": 12664.309731857968,
+  "stage2_time_budgets": {
+    "stock": 1800.0,
+    "expanded": 2934.5892052147537
+  },
+  "equal_time_definition": "Synchronized training-step wall time; includes both stages, excludes initialization, checkpoints and evaluations; <=one-step overshoot.",
+  "recipe": "Both Stage 1 arms train all embedding rows at 1e-4; both Stage 2 arms train all parameters at 2e-5. FP32 factored Adafactor; seed 0; ~25% English raw-byte replay. Not a CARC AdamW reproduction.",
+  "total_cost_note": "Stage 1 reused for both downstream comparisons. Report its cost in each adaptation recipe, do not double-count when reporting experiment cost."
+}

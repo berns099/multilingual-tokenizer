@@ -1,0 +1,29 @@
+{
+  "job": "smoke_expanded_emb",
+  "command": [
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/.venv/bin/python",
+    "-m",
+    "tokpremium.train.local_retrain",
+    "train",
+    "--model",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/hye_Armn_4096_meaninit",
+    "--manifest",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/smoke.jsonl",
+    "--out",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/smoke_expanded_emb",
+    "--policy",
+    "emb",
+    "--budget",
+    "text",
+    "--lr",
+    "0.0001",
+    "--seconds",
+    "1800.0",
+    "--save-every",
+    "250"
+  ],
+  "started_utc": "2026-12-01T06:14:15.395780+00:00",
+  "status": "completed",
+  "job_wall_seconds": 9.905814124969766,
+  "completed_utc": "2026-12-01T06:14:25.301779+00:00"
+}

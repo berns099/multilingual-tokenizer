@@ -22,7 +22,7 @@ from pathlib import Path
 
 import torch
 
-from . import common
+from . import common, provenance
 
 
 def build_prompt(passage: str, question: str) -> str:
@@ -222,6 +222,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     args = ap.parse_args(argv)
+    execution = provenance.evaluation_record(args)
 
     if args.limit is not None and args.limit <= 0:
         ap.error("--limit must be positive")
@@ -274,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
         ).to(dev)
         model.eval()
 
+        execution["models"][name] = provenance.checkpoint(path, model)
+
         results[name] = evaluate_examples(
             model,
             tok,
@@ -316,6 +319,7 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
 
+    provenance.save_evaluation(out, execution, list(ds))
     print(f"wrote {out}", flush=True)
     return 0
 

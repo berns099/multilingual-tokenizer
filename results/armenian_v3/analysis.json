@@ -1,0 +1,141 @@
+{
+  "scope": "Armenian v3, local MPS, FP32 Adafactor, seed 0",
+  "completed_utc": "2026-12-02T06:06:36.921768+00:00",
+  "verification": [
+    {
+      "result": "flores",
+      "result_sha256_ok": true,
+      "all_checkpoint_ids_match_training": true
+    },
+    {
+      "result": "belebele",
+      "result_sha256_ok": true,
+      "all_checkpoint_ids_match_training": true
+    },
+    {
+      "result": "prefill",
+      "result_sha256_ok": true,
+      "all_checkpoint_ids_match_training": true
+    },
+    {
+      "result": "decode",
+      "result_sha256_ok": true,
+      "all_checkpoint_ids_match_training": true
+    }
+  ],
+  "exact_text_checks": [
+    {
+      "a": "stock_stage1_emb",
+      "b": "expanded_stage1_emb",
+      "identical_raw_text_order": true,
+      "segments": 12041,
+      "raw_bytes": 2097341
+    },
+    {
+      "a": "stock_stage2_text",
+      "b": "expanded_stage2_text",
+      "identical_raw_text_order": true,
+      "segments": 9004,
+      "raw_bytes": 1398373
+    }
+  ],
+  "costs": {
+    "stock_text": 33434.64024072618,
+    "stock_time": 12665.739609865064,
+    "expanded_text": 31510.220121956256,
+    "expanded_time": 12666.596135754604
+  },
+  "paired_stats": [
+    {
+      "a": "stock",
+      "b": "expanded_stage2_text",
+      "rule": "sum_logprob",
+      "a_only_correct": 121,
+      "b_only_correct": 97,
+      "difference_pp": 2.6666666666666665,
+      "p_exact": 0.11908957327914896,
+      "p_holm_8": 0.4352942176746074
+    },
+    {
+      "a": "stock",
+      "b": "expanded_stage2_text",
+      "rule": "logprob_per_byte",
+      "a_only_correct": 128,
+      "b_only_correct": 82,
+      "difference_pp": 5.111111111111111,
+      "p_exact": 0.0018324566973564175,
+      "p_holm_8": 0.01465965357885134
+    },
+    {
+      "a": "stock_stage2_text",
+      "b": "expanded_stage2_text",
+      "rule": "sum_logprob",
+      "a_only_correct": 88,
+      "b_only_correct": 77,
+      "difference_pp": 1.2222222222222223,
+      "p_exact": 0.4363682280537142,
+      "p_holm_8": 0.7755257565284059
+    },
+    {
+      "a": "stock_stage2_text",
+      "b": "expanded_stage2_text",
+      "rule": "logprob_per_byte",
+      "a_only_correct": 104,
+      "b_only_correct": 72,
+      "difference_pp": 3.5555555555555554,
+      "p_exact": 0.019196211139835297,
+      "p_holm_8": 0.11517726683901178
+    },
+    {
+      "a": "stock",
+      "b": "expanded_stage2_time",
+      "rule": "sum_logprob",
+      "a_only_correct": 119,
+      "b_only_correct": 91,
+      "difference_pp": 3.111111111111111,
+      "p_exact": 0.06217977335749598,
+      "p_holm_8": 0.3108988667874799
+    },
+    {
+      "a": "stock",
+      "b": "expanded_stage2_time",
+      "rule": "logprob_per_byte",
+      "a_only_correct": 138,
+      "b_only_correct": 98,
+      "difference_pp": 4.444444444444445,
+      "p_exact": 0.010971327883498775,
+      "p_holm_8": 0.07679929518449143
+    },
+    {
+      "a": "stock_stage2_time",
+      "b": "expanded_stage2_time",
+      "rule": "sum_logprob",
+      "a_only_correct": 103,
+      "b_only_correct": 90,
+      "difference_pp": 1.4444444444444444,
+      "p_exact": 0.38776287826420297,
+      "p_holm_8": 0.7755257565284059
+    },
+    {
+      "a": "stock_stage2_time",
+      "b": "expanded_stage2_time",
+      "rule": "logprob_per_byte",
+      "a_only_correct": 115,
+      "b_only_correct": 91,
+      "difference_pp": 2.6666666666666665,
+      "p_exact": 0.10882355441865185,
+      "p_holm_8": 0.4352942176746074
+    }
+  ],
+  "limitations": [
+    "Different optimizer, context segmentation and budgets from CARC AdamW; new experiment, not exact reproduction.",
+    "Equal-time means synchronized training-step wall time across both stages, not measured FLOPs or total end-to-end costs.",
+    "Stage 1 trains whole embeddings in BOTH arms; no new-row-only arm in v3.",
+    "Stage 2 English replay fraction is ~25% raw bytes, not tokens.",
+    "One seed; final evaluation used FLORES dev and Belebele test, no configuration selected from these results.",
+    "Memory is sampled MPS allocation/driver memory plus process peak RSS; not exact GPU activation peak.",
+    "Decode output content/length differ. Bytes/s and token latency cannot establish equal-quality generation speedup.",
+    "Token repetition is tokenizer-dependent; additional equal-character analysis is needed for v3.",
+    "Eight pairwise tests/two scoring rules corrected together with Holm; selected contrasts, exploratory."
+  ]
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 import torch
 
 from ..survey.metrics import normalize
+from . import provenance
 
 EOT = 151643  # <|endoftext|>, Qwen's document separator; used as context-start
 
@@ -48,9 +49,7 @@ def bits_per_byte(model, tok, texts: list[str], max_chars: int = 600) -> float:
         t = t[:max_chars]
         ids = torch.tensor([[EOT] + tok(t, add_special_tokens=False)["input_ids"]], device=dev)
         logits = model(ids).logits[:, :-1].float()
-        nll += torch.nn.functional.cross_entropy(
-            logits[0], ids[0, 1:], reduction="sum"
-        ).item()
+        nll += torch.nn.functional.cross_entropy(logits[0], ids[0, 1:], reduction="sum").item()
         n_bytes += len(t.encode("utf-8"))
     return nll / math.log(2) / n_bytes
 
@@ -68,7 +67,7 @@ def freeze_old_rows(weight: torch.nn.Parameter, first_new: int) -> None:
 def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     """Shared loop for every arm, so arms differ only in tokenizer/trainables.
 
-    Same packing, batch, step count, LR schedule and seed => matched compute.
+    Equal token budgets are not equal FLOPs or equal text exposure.
     Reports bytes_seen (text exposure), which is what differs between arms.
     """
     import json
@@ -81,12 +80,28 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     ckpt_path = out / "ckpt.pt"
-    resume = torch.load(ckpt_path, map_location="cpu") if ckpt_path.exists() else None
+    current = provenance.training_record(args, params, old_rows)
+    if (out / "report.json").exists():
+        raise ValueError("Completed output exists; choose a new output directory")
+    resume = (
+        torch.load(ckpt_path, map_location="cpu", weights_only=True) if ckpt_path.exists() else None
+    )
+    if resume and resume["rep"].get("provenance", {}).get("run_id") != current["run_id"]:
+        raise ValueError("Resume configuration or input fingerprint mismatch")
+    if (
+        resume
+        and resume["rep"]["provenance"]["runtime"]["source_sha256"]
+        != current["runtime"]["source_sha256"]
+    ):
+        raise ValueError("Source changed since checkpoint")
     if resume:
         rep = resume["rep"]
         print(f"resuming from step {resume['step']}", flush=True)
     else:
-        rep = {"args": vars(args), "tokens_seen": 0}
+        rep = {"args": vars(args), "tokens_seen": 0, "provenance": current}
+        current["initial_checkpoint"] = provenance.checkpoint(
+            getattr(args, "ckpt", getattr(args, "model", "Qwen/Qwen3-0.6B")), model
+        )
         rep["bpb_tel_before"] = bits_per_byte(model, tok, held)
         if eng:
             rep["bpb_eng_before"] = bits_per_byte(model, tok, eng)
@@ -107,7 +122,7 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     start = 0
     if resume:
         with torch.no_grad():
-            for p, v in zip(params, resume["params"]):
+            for p, v in zip(params, resume["params"], strict=True):
                 p.copy_(v.to(p.device))
         opt.load_state_dict(resume["opt"])
         sched.load_state_dict(resume["sched"])
@@ -156,6 +171,12 @@ def run_training(model, tok, args, params, old_rows: int | None = None) -> dict:
     rep["seconds"] = time.time() - t0
     model.to(torch.bfloat16).save_pretrained(out)
     tok.save_pretrained(out)
+    rep["checkpoint"] = provenance.checkpoint(out, model)
+    rep["bytes_seen_is_estimate"] = True
+    rep["timing_scope"] = (
+        "training loop, periodic saves and final validation; "
+        "excludes initial evaluation and final serialization"
+    )
     (out / "report.json").write_text(json.dumps(rep, indent=1))
     ckpt_path.unlink(missing_ok=True)  # run finished; the ~2 GB resume state is not needed
     print(json.dumps({k: v for k, v in rep.items() if k != "args"}, indent=1))
@@ -173,4 +194,6 @@ def add_common_args(ap) -> None:
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--eval-docs", type=int, default=100)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--save-every", type=int, default=50, help="steps between resumable checkpoints; 0=off")
+    ap.add_argument(
+        "--save-every", type=int, default=50, help="steps between resumable checkpoints; 0=off"
+    )

@@ -1,0 +1,29 @@
+{
+  "job": "smoke_stock_all",
+  "command": [
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/.venv/bin/python",
+    "-m",
+    "tokpremium.train.local_retrain",
+    "train",
+    "--model",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "--manifest",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/smoke.jsonl",
+    "--out",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/smoke_stock_all",
+    "--policy",
+    "all",
+    "--budget",
+    "text",
+    "--lr",
+    "2e-05",
+    "--seconds",
+    "1800.0",
+    "--save-every",
+    "250"
+  ],
+  "started_utc": "2026-12-01T06:13:58.897316+00:00",
+  "status": "completed",
+  "job_wall_seconds": 16.496635499992408,
+  "completed_utc": "2026-12-01T06:14:15.394685+00:00"
+}

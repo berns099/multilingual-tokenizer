@@ -1,0 +1,29 @@
+{
+  "job": "stock_stage2_time",
+  "command": [
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/.venv/bin/python",
+    "-m",
+    "tokpremium.train.local_retrain",
+    "train",
+    "--model",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+    "--manifest",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+    "--out",
+    "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time",
+    "--policy",
+    "all",
+    "--budget",
+    "time",
+    "--lr",
+    "2e-05",
+    "--seconds",
+    "1800.0",
+    "--save-every",
+    "250"
+  ],
+  "started_utc": "2026-12-02T00:29:04.644911+00:00",
+  "status": "completed",
+  "job_wall_seconds": 1820.5142849590047,
+  "completed_utc": "2026-12-02T00:59:25.147882+00:00"
+}

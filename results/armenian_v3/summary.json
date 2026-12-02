@@ -1,0 +1,882 @@
+{
+  "status": "completed",
+  "completed_utc": "2026-12-02T06:06:36.921768+00:00",
+  "reports": {
+    "stock_stage1_emb": {
+      "identity": "36251846a9e77033a55d43daa96d5b4bf8038b779b491a79c041d457890ea02f",
+      "config": {
+        "command": "train",
+        "model": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+        "manifest": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/stage1.jsonl",
+        "out": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "policy": "emb",
+        "budget": "text",
+        "seconds": 1800.0,
+        "lr": 0.0001,
+        "seed": 0,
+        "first_new": 151669,
+        "save_every": 250,
+        "device": "mps"
+      },
+      "initial_checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+        "hub_revision": null,
+        "files": {
+          "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+          "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+        },
+        "checkpoint_id": "266f8396d69d1192d682e3213778f4c638743027f2b58b11a868218a3fb3fd85"
+      },
+      "manifest": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/stage1.jsonl",
+        "bytes": 4103175,
+        "sha256": "afc316d7b69f2060bcea06463fe6d29c2d4559f22727dc1e5eba7d616fb981fa"
+      },
+      "runtime": {
+        "recorded_at_utc": "2026-12-01T06:14:41.784039+00:00",
+        "git_commit": "0184b34e9d9c420a41da555081627517db6295d1",
+        "git_dirty": true,
+        "source_sha256": {
+          "src/tokpremium/__init__.py": "dd5d098ebd664fa57a037380e983d444ae7a9bdc4608ebbe41c90bd723f03531",
+          "src/tokpremium/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/data/flores.py": "f0825fd3b6132c70800d4033498cd77e52ffc6f7736cb63f54b9d90f08b7576c",
+          "src/tokpremium/survey/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/survey/aggregate.py": "c5aab22c9b3c534b88374cc0f9bacb5312b6a861d3968be27545ce3ac7c48b81",
+          "src/tokpremium/survey/figures.py": "e16c754c87f41d6e2e4861f0bb132e92bef9728514ad4a69fba2ad7f5cc4aa03",
+          "src/tokpremium/survey/metrics.py": "5bab7c25300222813a2b8d147a34bd27bb374d5f564ce62eb0e1d815d7f808e2",
+          "src/tokpremium/survey/run.py": "8df3e06c0341e2b699b383dfc0f52c40359535ae5e502536861576d6528276e2",
+          "src/tokpremium/survey/tokenization.py": "7e9444fdc421e1f9c2df1bf33eaa42e69c824a8cf35427d7a96ec7cc8ce4b5e1",
+          "src/tokpremium/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/train/baseline.py": "f6d5f91aebe5426628efc95bac65b8fad066bc69a09e7fe44097b25ad7f9cdc7",
+          "src/tokpremium/train/benchmark_decode.py": "a2d0fed8773a57a41257b1626fe6403f1c17f0f442b80b24a4f9e7a274bf8780",
+          "src/tokpremium/train/benchmark_inference.py": "43ffba3ee0e8a4255eacf562a4e66851333c1b7b2d1aa87396689ea73e679b39",
+          "src/tokpremium/train/common.py": "a2d51b40c83ec5baf3bc1e82d5648fc638a91fa567a595adf754344e1432f10f",
+          "src/tokpremium/train/evaluate.py": "36a6d5a25495ef7de29d093944947bd54cd50603ddd9b6306f41ab698cfe6de8",
+          "src/tokpremium/train/evaluate_belebele.py": "b6fc6fe09943a77ac06810e3f46779a6a7046af055f04762e6123f8fbf49c3cd",
+          "src/tokpremium/train/local_pipeline.py": "d4168f359b84e90f81f36f9c5927976f493297f1f403ca9e53a774f6c6dcb582",
+          "src/tokpremium/train/local_retrain.py": "2272120fa7aa411591fa5782d08c38c3872f59d1b557c9471757d6b6996a252b",
+          "src/tokpremium/train/provenance.py": "cb105ec4fab6a8ab985f8080eada3203240676930ffb329662d5886ab40479de",
+          "src/tokpremium/train/stage1.py": "5c5ae67257f564b4beddfb1099fafc7b9b6fdcb1064c7fa6aa0a5a480e879ab0",
+          "src/tokpremium/vocab/__init__.py": "ba54b88f67cce9835590fdc5c78ce5629008ed55a27eb620fbf7408bf7143d31",
+          "src/tokpremium/vocab/continue_bpe.py": "d3099c6d3646c646a5443885b361ca6720c375c905ec115c43825af8da654ca1",
+          "src/tokpremium/vocab/corpus.py": "3714d7c1dc8531de8bb7fdc5c57e4ac8c32bd45bd9717d13525059b4b91c76ab",
+          "src/tokpremium/vocab/decompose.py": "0694ce550e2769e062eafa3713c7b360535408f5a700aeeafc27a58d8a0a0ba3",
+          "src/tokpremium/vocab/init_embeddings.py": "0309308f2a1303dca21bbc9bacd2b3e489ac2cf31e3b97dfcef1229517e94857",
+          "src/tokpremium/vocab/measure.py": "bcf1d56a6ecc1f9ab74d3490deb74bca8fb7cac3e58c0aa28aadb3a0c7589c78",
+          "src/tokpremium/vocab/side_effects.py": "836a5b3530c485181f62c26c897d7ea717b333b5606daea9dc5068313e365a1a",
+          "configs/survey.yaml": "fce8d0cb48bc61c4388b262260b2348b5d8a83bae5433ff07a928d9d561b676e",
+          "configs/vocab.yaml": "90dda4350cbcf8887cc4319e70fd66375ca213827a9698616fdf23b09960a41f"
+        },
+        "python": "3.13.13",
+        "torch": "2.14.1",
+        "transformers": "5.20.2"
+      },
+      "step": 12041,
+      "training_compute_seconds": 10864.309731857968,
+      "checkpoint_seconds": 186.0104892050731,
+      "session_wall_seconds": 11053.693090834015,
+      "bytes_seen": 2097341,
+      "tokens_scored": 1125955,
+      "language_bytes": {
+        "hye": 2097341,
+        "eng": 0
+      },
+      "peak_sampled_mps_allocated_bytes": 2400018176,
+      "peak_sampled_mps_driver_bytes": 5691621376,
+      "peak_sampled_process_rss_bytes": 2171682816,
+      "old_embedding_sha256_before": null,
+      "startup_seconds_total": 1.8235390419722535,
+      "startup_seconds_last_session": 1.8235390419722535,
+      "final_serialization_seconds": 0.9126810830202885,
+      "checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "hub_revision": null,
+        "files": {
+          "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "config.json": "945b08e178f9430928db17c10e4b0df352bd3381993ea508e6d742ff369ee8ef",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "4adc407e3a0c903623729568a7fdcad0fb7b0d2bf4b3956624631302a010c2a4",
+          "progress.json": "7bcc6a53e7444870409561dc6078d420f8566b0c452bb181d483511c40c9de84",
+          "run.json": "d53b253df611eaf708e7b8ec4045aa77c48add63490aa7f3cad8f807a0ee616a",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "tokenizer_config.json": "3ae7e95f9ff919e4cbd5a4ba36bf711305a513397c8ddb93cb165fb5322b7925"
+        },
+        "checkpoint_id": "763cce11452266a3ee5759ac281ce2e0d74f1125ee9e1d67ca0d9472972f9ebc"
+      },
+      "final_hashing_seconds": 0.5312450000201352,
+      "measured_run_wall_seconds": 11056.960555959027,
+      "process_peak_rss_bytes": 3721871360,
+      "exposures": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb/exposures.jsonl",
+        "bytes": 2544848,
+        "sha256": "a2785652381c45f5d8a64cc57544ed9cd5262a037a3fde3a56ec71b5dc4886cd"
+      },
+      "cost_scope": {
+        "compute": "Synchronized input transfer, forward, backward and optimizer steps; not FLOPs.",
+        "time_budget": "Equal synchronized training-compute seconds with <=one-step overshoot.",
+        "memory": "Sampled after optimizer step, may miss activation peaks; RSS and MPS overlap.",
+        "text": "Exact manifest rows in order; all characters retained, no token-tail drop."
+      }
+    },
+    "expanded_stage1_emb": {
+      "identity": "3efadf56dd1a156b15b92d6e9285fad884596448fa80201b71b4dc49e923ce47",
+      "config": {
+        "command": "train",
+        "model": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/hye_Armn_4096_meaninit",
+        "manifest": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/stage1.jsonl",
+        "out": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "policy": "emb",
+        "budget": "text",
+        "seconds": 1800.0,
+        "lr": 0.0001,
+        "seed": 0,
+        "first_new": 151669,
+        "save_every": 250,
+        "device": "mps"
+      },
+      "initial_checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/hye_Armn_4096_meaninit",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/hye_Armn_4096_meaninit",
+        "hub_revision": null,
+        "files": {
+          "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "1b2f1a5cf7d4f46f1cf09e8d1cb313b873a2efeae61d5b0c427564ef559be1a7",
+          "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+          "tokenizer_config.json": "dd8d54ebe1f68cb5b9b67dc084df44641548fe62b54ad8614619dd7b82fe3432"
+        },
+        "checkpoint_id": "36119721d23d55f44633aa0afb4b092e5efa7a44c5a4090f10c542cac3e23133"
+      },
+      "manifest": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/stage1.jsonl",
+        "bytes": 4103175,
+        "sha256": "afc316d7b69f2060bcea06463fe6d29c2d4559f22727dc1e5eba7d616fb981fa"
+      },
+      "runtime": {
+        "recorded_at_utc": "2026-12-01T09:19:02.340665+00:00",
+        "git_commit": "0184b34e9d9c420a41da555081627517db6295d1",
+        "git_dirty": true,
+        "source_sha256": {
+          "src/tokpremium/__init__.py": "dd5d098ebd664fa57a037380e983d444ae7a9bdc4608ebbe41c90bd723f03531",
+          "src/tokpremium/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/data/flores.py": "f0825fd3b6132c70800d4033498cd77e52ffc6f7736cb63f54b9d90f08b7576c",
+          "src/tokpremium/survey/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/survey/aggregate.py": "c5aab22c9b3c534b88374cc0f9bacb5312b6a861d3968be27545ce3ac7c48b81",
+          "src/tokpremium/survey/figures.py": "e16c754c87f41d6e2e4861f0bb132e92bef9728514ad4a69fba2ad7f5cc4aa03",
+          "src/tokpremium/survey/metrics.py": "5bab7c25300222813a2b8d147a34bd27bb374d5f564ce62eb0e1d815d7f808e2",
+          "src/tokpremium/survey/run.py": "8df3e06c0341e2b699b383dfc0f52c40359535ae5e502536861576d6528276e2",
+          "src/tokpremium/survey/tokenization.py": "7e9444fdc421e1f9c2df1bf33eaa42e69c824a8cf35427d7a96ec7cc8ce4b5e1",
+          "src/tokpremium/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/train/baseline.py": "f6d5f91aebe5426628efc95bac65b8fad066bc69a09e7fe44097b25ad7f9cdc7",
+          "src/tokpremium/train/benchmark_decode.py": "a2d0fed8773a57a41257b1626fe6403f1c17f0f442b80b24a4f9e7a274bf8780",
+          "src/tokpremium/train/benchmark_inference.py": "43ffba3ee0e8a4255eacf562a4e66851333c1b7b2d1aa87396689ea73e679b39",
+          "src/tokpremium/train/common.py": "a2d51b40c83ec5baf3bc1e82d5648fc638a91fa567a595adf754344e1432f10f",
+          "src/tokpremium/train/evaluate.py": "36a6d5a25495ef7de29d093944947bd54cd50603ddd9b6306f41ab698cfe6de8",
+          "src/tokpremium/train/evaluate_belebele.py": "b6fc6fe09943a77ac06810e3f46779a6a7046af055f04762e6123f8fbf49c3cd",
+          "src/tokpremium/train/local_pipeline.py": "d4168f359b84e90f81f36f9c5927976f493297f1f403ca9e53a774f6c6dcb582",
+          "src/tokpremium/train/local_retrain.py": "2272120fa7aa411591fa5782d08c38c3872f59d1b557c9471757d6b6996a252b",
+          "src/tokpremium/train/provenance.py": "cb105ec4fab6a8ab985f8080eada3203240676930ffb329662d5886ab40479de",
+          "src/tokpremium/train/stage1.py": "5c5ae67257f564b4beddfb1099fafc7b9b6fdcb1064c7fa6aa0a5a480e879ab0",
+          "src/tokpremium/vocab/__init__.py": "ba54b88f67cce9835590fdc5c78ce5629008ed55a27eb620fbf7408bf7143d31",
+          "src/tokpremium/vocab/continue_bpe.py": "d3099c6d3646c646a5443885b361ca6720c375c905ec115c43825af8da654ca1",
+          "src/tokpremium/vocab/corpus.py": "3714d7c1dc8531de8bb7fdc5c57e4ac8c32bd45bd9717d13525059b4b91c76ab",
+          "src/tokpremium/vocab/decompose.py": "0694ce550e2769e062eafa3713c7b360535408f5a700aeeafc27a58d8a0a0ba3",
+          "src/tokpremium/vocab/init_embeddings.py": "0309308f2a1303dca21bbc9bacd2b3e489ac2cf31e3b97dfcef1229517e94857",
+          "src/tokpremium/vocab/measure.py": "bcf1d56a6ecc1f9ab74d3490deb74bca8fb7cac3e58c0aa28aadb3a0c7589c78",
+          "src/tokpremium/vocab/side_effects.py": "836a5b3530c485181f62c26c897d7ea717b333b5606daea9dc5068313e365a1a",
+          "configs/survey.yaml": "fce8d0cb48bc61c4388b262260b2348b5d8a83bae5433ff07a928d9d561b676e",
+          "configs/vocab.yaml": "90dda4350cbcf8887cc4319e70fd66375ca213827a9698616fdf23b09960a41f"
+        },
+        "python": "3.13.13",
+        "torch": "2.14.1",
+        "transformers": "5.20.2"
+      },
+      "step": 12041,
+      "training_compute_seconds": 9729.720526643214,
+      "checkpoint_seconds": 188.04835912567796,
+      "session_wall_seconds": 9920.932940083963,
+      "bytes_seen": 2097341,
+      "tokens_scored": 333031,
+      "language_bytes": {
+        "hye": 2097341,
+        "eng": 0
+      },
+      "peak_sampled_mps_allocated_bytes": 2416810496,
+      "peak_sampled_mps_driver_bytes": 6207782912,
+      "peak_sampled_process_rss_bytes": 1639202816,
+      "old_embedding_sha256_before": null,
+      "startup_seconds_total": 2.0333402500255033,
+      "startup_seconds_last_session": 2.0333402500255033,
+      "final_serialization_seconds": 0.7452307909843512,
+      "checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "hub_revision": null,
+        "files": {
+          "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "acbee661a7bea2ac681084fb86618122cb3917a83b0285d11cad5d0a9957ee71",
+          "progress.json": "79af731adaa87f5a80ab83d06938838ac342c3a4767d9bf284c2a04546f00818",
+          "run.json": "f463b140cd74f437e7280b98756b81759fba215d21528735d1040377af61a756",
+          "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+          "tokenizer_config.json": "85f8e47ac1af002df9a39be6cf04acced8b57fc25ee650a0df558fc2386779f7"
+        },
+        "checkpoint_id": "e165f0c6304c1bb5649b459e4ed1bfe8cb2ccad37d3d42dc48955e2b40a88925"
+      },
+      "final_hashing_seconds": 0.48485875001642853,
+      "measured_run_wall_seconds": 9924.19636987499,
+      "process_peak_rss_bytes": 3763257344,
+      "exposures": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb/exposures.jsonl",
+        "bytes": 2536432,
+        "sha256": "9b66c51e23583fd6c1e7a14a4f15818d2d6f5662964b7dd22d1f29bcb549eadb"
+      },
+      "cost_scope": {
+        "compute": "Synchronized input transfer, forward, backward and optimizer steps; not FLOPs.",
+        "time_budget": "Equal synchronized training-compute seconds with <=one-step overshoot.",
+        "memory": "Sampled after optimizer step, may miss activation peaks; RSS and MPS overlap.",
+        "text": "Exact manifest rows in order; all characters retained, no token-tail drop."
+      }
+    },
+    "stock_stage2_text": {
+      "identity": "fffa6763bccd5d38ae8504507898bf4560340db18a9ac353d9ef5cad9892721a",
+      "config": {
+        "command": "train",
+        "model": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "manifest": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "out": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_text",
+        "policy": "all",
+        "budget": "text",
+        "seconds": 1800.0,
+        "lr": 2e-05,
+        "seed": 0,
+        "first_new": 151669,
+        "save_every": 250,
+        "device": "mps"
+      },
+      "initial_checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "hub_revision": null,
+        "files": {
+          "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "config.json": "945b08e178f9430928db17c10e4b0df352bd3381993ea508e6d742ff369ee8ef",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "4adc407e3a0c903623729568a7fdcad0fb7b0d2bf4b3956624631302a010c2a4",
+          "progress.json": "7bcc6a53e7444870409561dc6078d420f8566b0c452bb181d483511c40c9de84",
+          "run.json": "d53b253df611eaf708e7b8ec4045aa77c48add63490aa7f3cad8f807a0ee616a",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "tokenizer_config.json": "3ae7e95f9ff919e4cbd5a4ba36bf711305a513397c8ddb93cb165fb5322b7925"
+        },
+        "checkpoint_id": "763cce11452266a3ee5759ac281ce2e0d74f1125ee9e1d67ca0d9472972f9ebc"
+      },
+      "manifest": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "bytes": 2895504,
+        "sha256": "d11f0e4309b0af820a6e6f2a412e3f3b8d2c091c577b7834d685708e20bd9d35"
+      },
+      "runtime": {
+        "recorded_at_utc": "2026-12-01T12:04:29.693923+00:00",
+        "git_commit": "0184b34e9d9c420a41da555081627517db6295d1",
+        "git_dirty": true,
+        "source_sha256": {
+          "src/tokpremium/__init__.py": "dd5d098ebd664fa57a037380e983d444ae7a9bdc4608ebbe41c90bd723f03531",
+          "src/tokpremium/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/data/flores.py": "f0825fd3b6132c70800d4033498cd77e52ffc6f7736cb63f54b9d90f08b7576c",
+          "src/tokpremium/survey/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/survey/aggregate.py": "c5aab22c9b3c534b88374cc0f9bacb5312b6a861d3968be27545ce3ac7c48b81",
+          "src/tokpremium/survey/figures.py": "e16c754c87f41d6e2e4861f0bb132e92bef9728514ad4a69fba2ad7f5cc4aa03",
+          "src/tokpremium/survey/metrics.py": "5bab7c25300222813a2b8d147a34bd27bb374d5f564ce62eb0e1d815d7f808e2",
+          "src/tokpremium/survey/run.py": "8df3e06c0341e2b699b383dfc0f52c40359535ae5e502536861576d6528276e2",
+          "src/tokpremium/survey/tokenization.py": "7e9444fdc421e1f9c2df1bf33eaa42e69c824a8cf35427d7a96ec7cc8ce4b5e1",
+          "src/tokpremium/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/train/baseline.py": "f6d5f91aebe5426628efc95bac65b8fad066bc69a09e7fe44097b25ad7f9cdc7",
+          "src/tokpremium/train/benchmark_decode.py": "a2d0fed8773a57a41257b1626fe6403f1c17f0f442b80b24a4f9e7a274bf8780",
+          "src/tokpremium/train/benchmark_inference.py": "43ffba3ee0e8a4255eacf562a4e66851333c1b7b2d1aa87396689ea73e679b39",
+          "src/tokpremium/train/common.py": "a2d51b40c83ec5baf3bc1e82d5648fc638a91fa567a595adf754344e1432f10f",
+          "src/tokpremium/train/evaluate.py": "36a6d5a25495ef7de29d093944947bd54cd50603ddd9b6306f41ab698cfe6de8",
+          "src/tokpremium/train/evaluate_belebele.py": "b6fc6fe09943a77ac06810e3f46779a6a7046af055f04762e6123f8fbf49c3cd",
+          "src/tokpremium/train/local_pipeline.py": "d4168f359b84e90f81f36f9c5927976f493297f1f403ca9e53a774f6c6dcb582",
+          "src/tokpremium/train/local_retrain.py": "2272120fa7aa411591fa5782d08c38c3872f59d1b557c9471757d6b6996a252b",
+          "src/tokpremium/train/provenance.py": "cb105ec4fab6a8ab985f8080eada3203240676930ffb329662d5886ab40479de",
+          "src/tokpremium/train/stage1.py": "5c5ae67257f564b4beddfb1099fafc7b9b6fdcb1064c7fa6aa0a5a480e879ab0",
+          "src/tokpremium/vocab/__init__.py": "ba54b88f67cce9835590fdc5c78ce5629008ed55a27eb620fbf7408bf7143d31",
+          "src/tokpremium/vocab/continue_bpe.py": "d3099c6d3646c646a5443885b361ca6720c375c905ec115c43825af8da654ca1",
+          "src/tokpremium/vocab/corpus.py": "3714d7c1dc8531de8bb7fdc5c57e4ac8c32bd45bd9717d13525059b4b91c76ab",
+          "src/tokpremium/vocab/decompose.py": "0694ce550e2769e062eafa3713c7b360535408f5a700aeeafc27a58d8a0a0ba3",
+          "src/tokpremium/vocab/init_embeddings.py": "0309308f2a1303dca21bbc9bacd2b3e489ac2cf31e3b97dfcef1229517e94857",
+          "src/tokpremium/vocab/measure.py": "bcf1d56a6ecc1f9ab74d3490deb74bca8fb7cac3e58c0aa28aadb3a0c7589c78",
+          "src/tokpremium/vocab/side_effects.py": "836a5b3530c485181f62c26c897d7ea717b333b5606daea9dc5068313e365a1a",
+          "configs/survey.yaml": "fce8d0cb48bc61c4388b262260b2348b5d8a83bae5433ff07a928d9d561b676e",
+          "configs/vocab.yaml": "90dda4350cbcf8887cc4319e70fd66375ca213827a9698616fdf23b09960a41f"
+        },
+        "python": "3.13.13",
+        "torch": "2.14.1",
+        "transformers": "5.20.2"
+      },
+      "step": 9004,
+      "training_compute_seconds": 22570.33050886821,
+      "checkpoint_seconds": 150.97695958713302,
+      "session_wall_seconds": 22725.198797375022,
+      "bytes_seen": 1398373,
+      "tokens_scored": 645561,
+      "language_bytes": {
+        "hye": 1048754,
+        "eng": 349619
+      },
+      "peak_sampled_mps_allocated_bytes": 2402882560,
+      "peak_sampled_mps_driver_bytes": 7721697280,
+      "peak_sampled_process_rss_bytes": 1747124224,
+      "old_embedding_sha256_before": null,
+      "startup_seconds_total": 1.7848051249748096,
+      "startup_seconds_last_session": 1.7848051249748096,
+      "final_serialization_seconds": 1.2531166250118986,
+      "checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_text",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_text",
+        "hub_revision": null,
+        "files": {
+          "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "config.json": "945b08e178f9430928db17c10e4b0df352bd3381993ea508e6d742ff369ee8ef",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "730c834509766ebffa566ade8dc3de1d063ffcba52007a114032d4537be100e6",
+          "progress.json": "69f75b3fca32f2eeb8910b65b6f0acd478ffcb6424647e365ac2c4bf987a6001",
+          "run.json": "0abc30450e016d6e3cca58b41c451f2280c70952abbc7d315816cc42d9d83ba7",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "tokenizer_config.json": "3ae7e95f9ff919e4cbd5a4ba36bf711305a513397c8ddb93cb165fb5322b7925"
+        },
+        "checkpoint_id": "01bc29bbff8eb43937b1bbabdbcf9a6a669d7cbfa7997c65ef8a17742d760203"
+      },
+      "final_hashing_seconds": 0.5469912919797935,
+      "measured_run_wall_seconds": 22728.78371041699,
+      "process_peak_rss_bytes": 3129704448,
+      "exposures": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_text/exposures.jsonl",
+        "bytes": 1894569,
+        "sha256": "d168638cb6b6c50eed46e19aeb993d1ca4061c320dd1a57ab8a2b660ce002a65"
+      },
+      "cost_scope": {
+        "compute": "Synchronized input transfer, forward, backward and optimizer steps; not FLOPs.",
+        "time_budget": "Equal synchronized training-compute seconds with <=one-step overshoot.",
+        "memory": "Sampled after optimizer step, may miss activation peaks; RSS and MPS overlap.",
+        "text": "Exact manifest rows in order; all characters retained, no token-tail drop."
+      }
+    },
+    "expanded_stage2_text": {
+      "identity": "f832976e01a9aa2bbdca8db656afc491a8a3278219f8d7688c42389c8916281a",
+      "config": {
+        "command": "train",
+        "model": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "manifest": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "out": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text",
+        "policy": "all",
+        "budget": "text",
+        "seconds": 1800.0,
+        "lr": 2e-05,
+        "seed": 0,
+        "first_new": 151669,
+        "save_every": 250,
+        "device": "mps"
+      },
+      "initial_checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "hub_revision": null,
+        "files": {
+          "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "acbee661a7bea2ac681084fb86618122cb3917a83b0285d11cad5d0a9957ee71",
+          "progress.json": "79af731adaa87f5a80ab83d06938838ac342c3a4767d9bf284c2a04546f00818",
+          "run.json": "f463b140cd74f437e7280b98756b81759fba215d21528735d1040377af61a756",
+          "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+          "tokenizer_config.json": "85f8e47ac1af002df9a39be6cf04acced8b57fc25ee650a0df558fc2386779f7"
+        },
+        "checkpoint_id": "e165f0c6304c1bb5649b459e4ed1bfe8cb2ccad37d3d42dc48955e2b40a88925"
+      },
+      "manifest": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "bytes": 2895504,
+        "sha256": "d11f0e4309b0af820a6e6f2a412e3f3b8d2c091c577b7834d685708e20bd9d35"
+      },
+      "runtime": {
+        "recorded_at_utc": "2026-12-01T18:23:23.465307+00:00",
+        "git_commit": "0184b34e9d9c420a41da555081627517db6295d1",
+        "git_dirty": true,
+        "source_sha256": {
+          "src/tokpremium/__init__.py": "dd5d098ebd664fa57a037380e983d444ae7a9bdc4608ebbe41c90bd723f03531",
+          "src/tokpremium/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/data/flores.py": "f0825fd3b6132c70800d4033498cd77e52ffc6f7736cb63f54b9d90f08b7576c",
+          "src/tokpremium/survey/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/survey/aggregate.py": "c5aab22c9b3c534b88374cc0f9bacb5312b6a861d3968be27545ce3ac7c48b81",
+          "src/tokpremium/survey/figures.py": "e16c754c87f41d6e2e4861f0bb132e92bef9728514ad4a69fba2ad7f5cc4aa03",
+          "src/tokpremium/survey/metrics.py": "5bab7c25300222813a2b8d147a34bd27bb374d5f564ce62eb0e1d815d7f808e2",
+          "src/tokpremium/survey/run.py": "8df3e06c0341e2b699b383dfc0f52c40359535ae5e502536861576d6528276e2",
+          "src/tokpremium/survey/tokenization.py": "7e9444fdc421e1f9c2df1bf33eaa42e69c824a8cf35427d7a96ec7cc8ce4b5e1",
+          "src/tokpremium/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/train/baseline.py": "f6d5f91aebe5426628efc95bac65b8fad066bc69a09e7fe44097b25ad7f9cdc7",
+          "src/tokpremium/train/benchmark_decode.py": "a2d0fed8773a57a41257b1626fe6403f1c17f0f442b80b24a4f9e7a274bf8780",
+          "src/tokpremium/train/benchmark_inference.py": "43ffba3ee0e8a4255eacf562a4e66851333c1b7b2d1aa87396689ea73e679b39",
+          "src/tokpremium/train/common.py": "a2d51b40c83ec5baf3bc1e82d5648fc638a91fa567a595adf754344e1432f10f",
+          "src/tokpremium/train/evaluate.py": "36a6d5a25495ef7de29d093944947bd54cd50603ddd9b6306f41ab698cfe6de8",
+          "src/tokpremium/train/evaluate_belebele.py": "b6fc6fe09943a77ac06810e3f46779a6a7046af055f04762e6123f8fbf49c3cd",
+          "src/tokpremium/train/local_pipeline.py": "d4168f359b84e90f81f36f9c5927976f493297f1f403ca9e53a774f6c6dcb582",
+          "src/tokpremium/train/local_retrain.py": "2272120fa7aa411591fa5782d08c38c3872f59d1b557c9471757d6b6996a252b",
+          "src/tokpremium/train/provenance.py": "cb105ec4fab6a8ab985f8080eada3203240676930ffb329662d5886ab40479de",
+          "src/tokpremium/train/stage1.py": "5c5ae67257f564b4beddfb1099fafc7b9b6fdcb1064c7fa6aa0a5a480e879ab0",
+          "src/tokpremium/vocab/__init__.py": "ba54b88f67cce9835590fdc5c78ce5629008ed55a27eb620fbf7408bf7143d31",
+          "src/tokpremium/vocab/continue_bpe.py": "d3099c6d3646c646a5443885b361ca6720c375c905ec115c43825af8da654ca1",
+          "src/tokpremium/vocab/corpus.py": "3714d7c1dc8531de8bb7fdc5c57e4ac8c32bd45bd9717d13525059b4b91c76ab",
+          "src/tokpremium/vocab/decompose.py": "0694ce550e2769e062eafa3713c7b360535408f5a700aeeafc27a58d8a0a0ba3",
+          "src/tokpremium/vocab/init_embeddings.py": "0309308f2a1303dca21bbc9bacd2b3e489ac2cf31e3b97dfcef1229517e94857",
+          "src/tokpremium/vocab/measure.py": "bcf1d56a6ecc1f9ab74d3490deb74bca8fb7cac3e58c0aa28aadb3a0c7589c78",
+          "src/tokpremium/vocab/side_effects.py": "836a5b3530c485181f62c26c897d7ea717b333b5606daea9dc5068313e365a1a",
+          "configs/survey.yaml": "fce8d0cb48bc61c4388b262260b2348b5d8a83bae5433ff07a928d9d561b676e",
+          "configs/vocab.yaml": "90dda4350cbcf8887cc4319e70fd66375ca213827a9698616fdf23b09960a41f"
+        },
+        "python": "3.13.13",
+        "torch": "2.14.1",
+        "transformers": "5.20.2"
+      },
+      "step": 9004,
+      "training_compute_seconds": 21780.499595313042,
+      "checkpoint_seconds": 152.83442766487133,
+      "session_wall_seconds": 21936.983126707957,
+      "bytes_seen": 1398373,
+      "tokens_scored": 248512,
+      "language_bytes": {
+        "hye": 1048754,
+        "eng": 349619
+      },
+      "peak_sampled_mps_allocated_bytes": 2419674624,
+      "peak_sampled_mps_driver_bytes": 7646199808,
+      "peak_sampled_process_rss_bytes": 1702674432,
+      "old_embedding_sha256_before": null,
+      "startup_seconds_total": 1.937793875054922,
+      "startup_seconds_last_session": 1.937793875054922,
+      "final_serialization_seconds": 1.073197000019718,
+      "checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text",
+        "hub_revision": null,
+        "files": {
+          "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "1e6fa43155f5d6b853314fbb3659a3981d6e2d6f39c49bb49caa8a024658319f",
+          "progress.json": "3018c89416f468264622d230e40b372ee17b3a0fb0cd4d35e571ee296b0bbc76",
+          "run.json": "4a3fed43c1e639d70bde7b9aa521ac92b9aebcee0ece56e7b4ecd1d163e17453",
+          "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+          "tokenizer_config.json": "85f8e47ac1af002df9a39be6cf04acced8b57fc25ee650a0df558fc2386779f7"
+        },
+        "checkpoint_id": "a69a6e1fdbbcb43d239534f8f452582d4db7c079f69a60c952237a1e8e2ccee1"
+      },
+      "final_hashing_seconds": 0.48685070796636865,
+      "measured_run_wall_seconds": 21940.480968290998,
+      "process_peak_rss_bytes": 3241164800,
+      "exposures": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_text/exposures.jsonl",
+        "bytes": 1890388,
+        "sha256": "8d3efa38cbac25b14541a6a2bcbca17b7fa79ff3720d615f1e9456a578730685"
+      },
+      "cost_scope": {
+        "compute": "Synchronized input transfer, forward, backward and optimizer steps; not FLOPs.",
+        "time_budget": "Equal synchronized training-compute seconds with <=one-step overshoot.",
+        "memory": "Sampled after optimizer step, may miss activation peaks; RSS and MPS overlap.",
+        "text": "Exact manifest rows in order; all characters retained, no token-tail drop."
+      }
+    },
+    "stock_stage2_time": {
+      "identity": "41bd814b008d4ca1e504de1415859b7e538f9a277f2b32a55aafaa86d02d3a80",
+      "config": {
+        "command": "train",
+        "model": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "manifest": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "out": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time",
+        "policy": "all",
+        "budget": "time",
+        "seconds": 1800.0,
+        "lr": 2e-05,
+        "seed": 0,
+        "first_new": 151669,
+        "save_every": 250,
+        "device": "mps"
+      },
+      "initial_checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage1_emb",
+        "hub_revision": null,
+        "files": {
+          "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "config.json": "945b08e178f9430928db17c10e4b0df352bd3381993ea508e6d742ff369ee8ef",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "4adc407e3a0c903623729568a7fdcad0fb7b0d2bf4b3956624631302a010c2a4",
+          "progress.json": "7bcc6a53e7444870409561dc6078d420f8566b0c452bb181d483511c40c9de84",
+          "run.json": "d53b253df611eaf708e7b8ec4045aa77c48add63490aa7f3cad8f807a0ee616a",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "tokenizer_config.json": "3ae7e95f9ff919e4cbd5a4ba36bf711305a513397c8ddb93cb165fb5322b7925"
+        },
+        "checkpoint_id": "763cce11452266a3ee5759ac281ce2e0d74f1125ee9e1d67ca0d9472972f9ebc"
+      },
+      "manifest": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "bytes": 2895504,
+        "sha256": "d11f0e4309b0af820a6e6f2a412e3f3b8d2c091c577b7834d685708e20bd9d35"
+      },
+      "runtime": {
+        "recorded_at_utc": "2026-12-02T00:29:07.930675+00:00",
+        "git_commit": "0184b34e9d9c420a41da555081627517db6295d1",
+        "git_dirty": true,
+        "source_sha256": {
+          "src/tokpremium/__init__.py": "dd5d098ebd664fa57a037380e983d444ae7a9bdc4608ebbe41c90bd723f03531",
+          "src/tokpremium/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/data/flores.py": "f0825fd3b6132c70800d4033498cd77e52ffc6f7736cb63f54b9d90f08b7576c",
+          "src/tokpremium/survey/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/survey/aggregate.py": "c5aab22c9b3c534b88374cc0f9bacb5312b6a861d3968be27545ce3ac7c48b81",
+          "src/tokpremium/survey/figures.py": "e16c754c87f41d6e2e4861f0bb132e92bef9728514ad4a69fba2ad7f5cc4aa03",
+          "src/tokpremium/survey/metrics.py": "5bab7c25300222813a2b8d147a34bd27bb374d5f564ce62eb0e1d815d7f808e2",
+          "src/tokpremium/survey/run.py": "8df3e06c0341e2b699b383dfc0f52c40359535ae5e502536861576d6528276e2",
+          "src/tokpremium/survey/tokenization.py": "7e9444fdc421e1f9c2df1bf33eaa42e69c824a8cf35427d7a96ec7cc8ce4b5e1",
+          "src/tokpremium/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/train/baseline.py": "f6d5f91aebe5426628efc95bac65b8fad066bc69a09e7fe44097b25ad7f9cdc7",
+          "src/tokpremium/train/benchmark_decode.py": "a2d0fed8773a57a41257b1626fe6403f1c17f0f442b80b24a4f9e7a274bf8780",
+          "src/tokpremium/train/benchmark_inference.py": "43ffba3ee0e8a4255eacf562a4e66851333c1b7b2d1aa87396689ea73e679b39",
+          "src/tokpremium/train/common.py": "a2d51b40c83ec5baf3bc1e82d5648fc638a91fa567a595adf754344e1432f10f",
+          "src/tokpremium/train/evaluate.py": "36a6d5a25495ef7de29d093944947bd54cd50603ddd9b6306f41ab698cfe6de8",
+          "src/tokpremium/train/evaluate_belebele.py": "b6fc6fe09943a77ac06810e3f46779a6a7046af055f04762e6123f8fbf49c3cd",
+          "src/tokpremium/train/local_pipeline.py": "d4168f359b84e90f81f36f9c5927976f493297f1f403ca9e53a774f6c6dcb582",
+          "src/tokpremium/train/local_retrain.py": "2272120fa7aa411591fa5782d08c38c3872f59d1b557c9471757d6b6996a252b",
+          "src/tokpremium/train/provenance.py": "cb105ec4fab6a8ab985f8080eada3203240676930ffb329662d5886ab40479de",
+          "src/tokpremium/train/stage1.py": "5c5ae67257f564b4beddfb1099fafc7b9b6fdcb1064c7fa6aa0a5a480e879ab0",
+          "src/tokpremium/vocab/__init__.py": "ba54b88f67cce9835590fdc5c78ce5629008ed55a27eb620fbf7408bf7143d31",
+          "src/tokpremium/vocab/continue_bpe.py": "d3099c6d3646c646a5443885b361ca6720c375c905ec115c43825af8da654ca1",
+          "src/tokpremium/vocab/corpus.py": "3714d7c1dc8531de8bb7fdc5c57e4ac8c32bd45bd9717d13525059b4b91c76ab",
+          "src/tokpremium/vocab/decompose.py": "0694ce550e2769e062eafa3713c7b360535408f5a700aeeafc27a58d8a0a0ba3",
+          "src/tokpremium/vocab/init_embeddings.py": "0309308f2a1303dca21bbc9bacd2b3e489ac2cf31e3b97dfcef1229517e94857",
+          "src/tokpremium/vocab/measure.py": "bcf1d56a6ecc1f9ab74d3490deb74bca8fb7cac3e58c0aa28aadb3a0c7589c78",
+          "src/tokpremium/vocab/side_effects.py": "836a5b3530c485181f62c26c897d7ea717b333b5606daea9dc5068313e365a1a",
+          "configs/survey.yaml": "fce8d0cb48bc61c4388b262260b2348b5d8a83bae5433ff07a928d9d561b676e",
+          "configs/vocab.yaml": "90dda4350cbcf8887cc4319e70fd66375ca213827a9698616fdf23b09960a41f"
+        },
+        "python": "3.13.13",
+        "torch": "2.14.1",
+        "transformers": "5.20.2"
+      },
+      "step": 722,
+      "training_compute_seconds": 1801.4298780070967,
+      "checkpoint_seconds": 11.896363249979913,
+      "session_wall_seconds": 1813.582167375018,
+      "bytes_seen": 113376,
+      "tokens_scored": 53612,
+      "language_bytes": {
+        "hye": 88227,
+        "eng": 25149
+      },
+      "peak_sampled_mps_allocated_bytes": 2402882560,
+      "peak_sampled_mps_driver_bytes": 7702265856,
+      "peak_sampled_process_rss_bytes": 1985282048,
+      "old_embedding_sha256_before": null,
+      "startup_seconds_total": 2.0494523330125958,
+      "startup_seconds_last_session": 2.0494523330125958,
+      "final_serialization_seconds": 0.6957419579848647,
+      "checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time",
+        "hub_revision": null,
+        "files": {
+          "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "config.json": "945b08e178f9430928db17c10e4b0df352bd3381993ea508e6d742ff369ee8ef",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "ee385f45853d2f9a97585db6b52636adadcb860548ccd03454fb1083a2b81c37",
+          "progress.json": "d9fc4503aab764ab35b18c1b21e2e4ab19a9ee6c7ab1a3c907dbed32157a374e",
+          "run.json": "9bb78406385f93c78750cd64f5d8174c9127eb5620495492bf24eaefa06aaa57",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "tokenizer_config.json": "3ae7e95f9ff919e4cbd5a4ba36bf711305a513397c8ddb93cb165fb5322b7925"
+        },
+        "checkpoint_id": "f4a94c53420168d2df5802b82b764399dff33a872ee08c42bd35923b364a60be"
+      },
+      "final_hashing_seconds": 0.4792957089957781,
+      "measured_run_wall_seconds": 1816.8066573750111,
+      "process_peak_rss_bytes": 3180085248,
+      "exposures": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/stock_stage2_time/exposures.jsonl",
+        "bytes": 150463,
+        "sha256": "41e6b54a077946a104edbb2804d67f39786fd5cd914d3e0d7a8b05c07679295d"
+      },
+      "cost_scope": {
+        "compute": "Synchronized input transfer, forward, backward and optimizer steps; not FLOPs.",
+        "time_budget": "Equal synchronized training-compute seconds with <=one-step overshoot.",
+        "memory": "Sampled after optimizer step, may miss activation peaks; RSS and MPS overlap.",
+        "text": "Exact manifest rows in order; all characters retained, no token-tail drop."
+      }
+    },
+    "expanded_stage2_time": {
+      "identity": "2d6405fbc93314900daf91ecdaaab108257819d991f3a212714974ef28d87d7c",
+      "config": {
+        "command": "train",
+        "model": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "manifest": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "out": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_time",
+        "policy": "all",
+        "budget": "time",
+        "seconds": 2934.5892052147537,
+        "lr": 2e-05,
+        "seed": 0,
+        "first_new": 151669,
+        "save_every": 250,
+        "device": "mps"
+      },
+      "initial_checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage1_emb",
+        "hub_revision": null,
+        "files": {
+          "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "acbee661a7bea2ac681084fb86618122cb3917a83b0285d11cad5d0a9957ee71",
+          "progress.json": "79af731adaa87f5a80ab83d06938838ac342c3a4767d9bf284c2a04546f00818",
+          "run.json": "f463b140cd74f437e7280b98756b81759fba215d21528735d1040377af61a756",
+          "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+          "tokenizer_config.json": "85f8e47ac1af002df9a39be6cf04acced8b57fc25ee650a0df558fc2386779f7"
+        },
+        "checkpoint_id": "e165f0c6304c1bb5649b459e4ed1bfe8cb2ccad37d3d42dc48955e2b40a88925"
+      },
+      "manifest": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "bytes": 2895504,
+        "sha256": "d11f0e4309b0af820a6e6f2a412e3f3b8d2c091c577b7834d685708e20bd9d35"
+      },
+      "runtime": {
+        "recorded_at_utc": "2026-12-02T00:59:27.814024+00:00",
+        "git_commit": "0184b34e9d9c420a41da555081627517db6295d1",
+        "git_dirty": true,
+        "source_sha256": {
+          "src/tokpremium/__init__.py": "dd5d098ebd664fa57a037380e983d444ae7a9bdc4608ebbe41c90bd723f03531",
+          "src/tokpremium/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/data/flores.py": "f0825fd3b6132c70800d4033498cd77e52ffc6f7736cb63f54b9d90f08b7576c",
+          "src/tokpremium/survey/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/survey/aggregate.py": "c5aab22c9b3c534b88374cc0f9bacb5312b6a861d3968be27545ce3ac7c48b81",
+          "src/tokpremium/survey/figures.py": "e16c754c87f41d6e2e4861f0bb132e92bef9728514ad4a69fba2ad7f5cc4aa03",
+          "src/tokpremium/survey/metrics.py": "5bab7c25300222813a2b8d147a34bd27bb374d5f564ce62eb0e1d815d7f808e2",
+          "src/tokpremium/survey/run.py": "8df3e06c0341e2b699b383dfc0f52c40359535ae5e502536861576d6528276e2",
+          "src/tokpremium/survey/tokenization.py": "7e9444fdc421e1f9c2df1bf33eaa42e69c824a8cf35427d7a96ec7cc8ce4b5e1",
+          "src/tokpremium/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "src/tokpremium/train/baseline.py": "f6d5f91aebe5426628efc95bac65b8fad066bc69a09e7fe44097b25ad7f9cdc7",
+          "src/tokpremium/train/benchmark_decode.py": "a2d0fed8773a57a41257b1626fe6403f1c17f0f442b80b24a4f9e7a274bf8780",
+          "src/tokpremium/train/benchmark_inference.py": "43ffba3ee0e8a4255eacf562a4e66851333c1b7b2d1aa87396689ea73e679b39",
+          "src/tokpremium/train/common.py": "a2d51b40c83ec5baf3bc1e82d5648fc638a91fa567a595adf754344e1432f10f",
+          "src/tokpremium/train/evaluate.py": "36a6d5a25495ef7de29d093944947bd54cd50603ddd9b6306f41ab698cfe6de8",
+          "src/tokpremium/train/evaluate_belebele.py": "b6fc6fe09943a77ac06810e3f46779a6a7046af055f04762e6123f8fbf49c3cd",
+          "src/tokpremium/train/local_pipeline.py": "d4168f359b84e90f81f36f9c5927976f493297f1f403ca9e53a774f6c6dcb582",
+          "src/tokpremium/train/local_retrain.py": "2272120fa7aa411591fa5782d08c38c3872f59d1b557c9471757d6b6996a252b",
+          "src/tokpremium/train/provenance.py": "cb105ec4fab6a8ab985f8080eada3203240676930ffb329662d5886ab40479de",
+          "src/tokpremium/train/stage1.py": "5c5ae67257f564b4beddfb1099fafc7b9b6fdcb1064c7fa6aa0a5a480e879ab0",
+          "src/tokpremium/vocab/__init__.py": "ba54b88f67cce9835590fdc5c78ce5629008ed55a27eb620fbf7408bf7143d31",
+          "src/tokpremium/vocab/continue_bpe.py": "d3099c6d3646c646a5443885b361ca6720c375c905ec115c43825af8da654ca1",
+          "src/tokpremium/vocab/corpus.py": "3714d7c1dc8531de8bb7fdc5c57e4ac8c32bd45bd9717d13525059b4b91c76ab",
+          "src/tokpremium/vocab/decompose.py": "0694ce550e2769e062eafa3713c7b360535408f5a700aeeafc27a58d8a0a0ba3",
+          "src/tokpremium/vocab/init_embeddings.py": "0309308f2a1303dca21bbc9bacd2b3e489ac2cf31e3b97dfcef1229517e94857",
+          "src/tokpremium/vocab/measure.py": "bcf1d56a6ecc1f9ab74d3490deb74bca8fb7cac3e58c0aa28aadb3a0c7589c78",
+          "src/tokpremium/vocab/side_effects.py": "836a5b3530c485181f62c26c897d7ea717b333b5606daea9dc5068313e365a1a",
+          "configs/survey.yaml": "fce8d0cb48bc61c4388b262260b2348b5d8a83bae5433ff07a928d9d561b676e",
+          "configs/vocab.yaml": "90dda4350cbcf8887cc4319e70fd66375ca213827a9698616fdf23b09960a41f"
+        },
+        "python": "3.13.13",
+        "torch": "2.14.1",
+        "transformers": "5.20.2"
+      },
+      "step": 1224,
+      "training_compute_seconds": 2936.87560911139,
+      "checkpoint_seconds": 19.756667289999314,
+      "session_wall_seconds": 2956.9860194160137,
+      "bytes_seen": 191537,
+      "tokens_scored": 33779,
+      "language_bytes": {
+        "hye": 146273,
+        "eng": 45264
+      },
+      "peak_sampled_mps_allocated_bytes": 2419674624,
+      "peak_sampled_mps_driver_bytes": 7628931072,
+      "peak_sampled_process_rss_bytes": 1594900480,
+      "old_embedding_sha256_before": null,
+      "startup_seconds_total": 1.78112791699823,
+      "startup_seconds_last_session": 1.78112791699823,
+      "final_serialization_seconds": 0.7543261669925414,
+      "checkpoint": {
+        "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_time",
+        "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_time",
+        "hub_revision": null,
+        "files": {
+          "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+          "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+          "model.safetensors": "dc656c037d85093f3df92f640c00f1fa9174561ab65ff30f1f728bba72c7c022",
+          "progress.json": "f8098765dcac2aefbf506e5cc522ef63311096935a3f30c42551838a4acd727e",
+          "run.json": "6439caceb8099dbe5b5dfd30e72e14ddb79623795707ce019a9e46e9ced1a556",
+          "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+          "tokenizer_config.json": "85f8e47ac1af002df9a39be6cf04acced8b57fc25ee650a0df558fc2386779f7"
+        },
+        "checkpoint_id": "a05f76fcf8a08fb14db236790991890b0b169ee979d25329a066cbe7fa48130f"
+      },
+      "final_hashing_seconds": 0.4877813330385834,
+      "measured_run_wall_seconds": 2960.009254833043,
+      "process_peak_rss_bytes": 3722788864,
+      "exposures": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/armenian_v3/expanded_stage2_time/exposures.jsonl",
+        "bytes": 255073,
+        "sha256": "9ecd36ed934c3d1dde18727fdb909477bc4d63dd4f073b7b1ce5b33df99b804e"
+      },
+      "cost_scope": {
+        "compute": "Synchronized input transfer, forward, backward and optimizer steps; not FLOPs.",
+        "time_budget": "Equal synchronized training-compute seconds with <=one-step overshoot.",
+        "memory": "Sampled after optimizer step, may miss activation peaks; RSS and MPS overlap.",
+        "text": "Exact manifest rows in order; all characters retained, no token-tail drop."
+      }
+    }
+  },
+  "manifest_spec": {
+    "version": 1,
+    "seed": 0,
+    "stock": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "expanded": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/hye_Armn_4096_meaninit",
+    "stock_checkpoint": {
+      "spec": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hf_cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+      "hub_revision": null,
+      "files": {
+        "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "checkpoint_id": "266f8396d69d1192d682e3213778f4c638743027f2b58b11a868218a3fb3fd85"
+    },
+    "expanded_checkpoint": {
+      "spec": "checkpoints/hye_Armn_4096_meaninit",
+      "resolved_directory": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/checkpoints/hye_Armn_4096_meaninit",
+      "hub_revision": null,
+      "files": {
+        "config.json": "492668a1e361f521280bb8460c47889ed18c9ba67929088c980128b998fff4da",
+        "generation_config.json": "be1b8099dc8a86b9fa09e0104e99938e98c533ac189c9a4eb8e6124cf87ff146",
+        "model.safetensors": "1b2f1a5cf7d4f46f1cf09e8d1cb313b873a2efeae61d5b0c427564ef559be1a7",
+        "tokenizer.json": "4aabffbca0a40297d9b8fa31c2f94c73e11744282f15b6b3a2f2c9786b481d0f",
+        "tokenizer_config.json": "dd8d54ebe1f68cb5b9b67dc084df44641548fe62b54ad8614619dd7b82fe3432"
+      },
+      "checkpoint_id": "36119721d23d55f44633aa0afb4b092e5efa7a44c5a4090f10c542cac3e23133"
+    },
+    "source_inputs": {
+      "data/hye_train.txt": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hye_train.txt",
+        "bytes": 17646029,
+        "sha256": "0c8379f8133c279488ffc568a482d34181674e5331f7ae29c3ef29211a391054"
+      },
+      "data/hye_heldout.txt": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/hye_heldout.txt",
+        "bytes": 381706,
+        "sha256": "745bbba9357c02508b0b66506e9e4ddcd53922498a71e70e72dfa772ba02c4e3"
+      },
+      "data/english_replay_wikitext.txt": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/english_replay_wikitext.txt",
+        "bytes": 10627189,
+        "sha256": "7a7abf74c0f0f31be01da0f99b6d1b1f34585f7941b559989c28b7d7cdd8d306"
+      }
+    },
+    "english_source": "Salesforce/wikitext, wikitext-2-raw-v1, train",
+    "stage1": {
+      "segments": 12041,
+      "bytes": 2097341
+    },
+    "mixed": {
+      "segments": 9004,
+      "bytes": 1398373,
+      "english_byte_fraction": 0.2500184142571403
+    },
+    "mix_definition": "approximately 25% English RAW BYTES, not tokens; identical rows/order",
+    "optimizer": "FP32 Adafactor, fixed absolute LR, no first moment, weight decay zero",
+    "comparison_limits": "New low-memory recipe, not a reproduction of CARC AdamW; seed 0 only",
+    "manifests": {
+      "stage1.jsonl": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/stage1.jsonl",
+        "bytes": 4103175,
+        "sha256": "afc316d7b69f2060bcea06463fe6d29c2d4559f22727dc1e5eba7d616fb981fa"
+      },
+      "mixed.jsonl": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/mixed.jsonl",
+        "bytes": 2895504,
+        "sha256": "d11f0e4309b0af820a6e6f2a412e3f3b8d2c091c577b7834d685708e20bd9d35"
+      },
+      "heldout.json": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/heldout.json",
+        "bytes": 51375,
+        "sha256": "5e550cb3b9506dc02a518770ba89c7f6518d953551272715b6f97d7a0704c9a4"
+      },
+      "english_probe.json": {
+        "path": "/Users/yujieqi/Documents/Codex/2026-10-20/ka/work/multilingual-tokenizer/data/armenian_v3/english_probe.json",
+        "bytes": 13927,
+        "sha256": "1ba42cd14864f36eef6a8e3a3c587d8270bcae02086a0e77f61bae200fcb3701"
+      }
+    },
+    "runtime": {
+      "recorded_at_utc": "2026-12-01T06:09:10.621818+00:00",
+      "git_commit": "0184b34e9d9c420a41da555081627517db6295d1",
+      "git_dirty": true,
+      "source_sha256": {
+        "src/tokpremium/__init__.py": "dd5d098ebd664fa57a037380e983d444ae7a9bdc4608ebbe41c90bd723f03531",
+        "src/tokpremium/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/tokpremium/data/flores.py": "f0825fd3b6132c70800d4033498cd77e52ffc6f7736cb63f54b9d90f08b7576c",
+        "src/tokpremium/survey/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/tokpremium/survey/aggregate.py": "c5aab22c9b3c534b88374cc0f9bacb5312b6a861d3968be27545ce3ac7c48b81",
+        "src/tokpremium/survey/figures.py": "e16c754c87f41d6e2e4861f0bb132e92bef9728514ad4a69fba2ad7f5cc4aa03",
+        "src/tokpremium/survey/metrics.py": "5bab7c25300222813a2b8d147a34bd27bb374d5f564ce62eb0e1d815d7f808e2",
+        "src/tokpremium/survey/run.py": "8df3e06c0341e2b699b383dfc0f52c40359535ae5e502536861576d6528276e2",
+        "src/tokpremium/survey/tokenization.py": "7e9444fdc421e1f9c2df1bf33eaa42e69c824a8cf35427d7a96ec7cc8ce4b5e1",
+        "src/tokpremium/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/tokpremium/train/baseline.py": "f6d5f91aebe5426628efc95bac65b8fad066bc69a09e7fe44097b25ad7f9cdc7",
+        "src/tokpremium/train/benchmark_inference.py": "43ffba3ee0e8a4255eacf562a4e66851333c1b7b2d1aa87396689ea73e679b39",
+        "src/tokpremium/train/common.py": "a2d51b40c83ec5baf3bc1e82d5648fc638a91fa567a595adf754344e1432f10f",
+        "src/tokpremium/train/evaluate.py": "36a6d5a25495ef7de29d093944947bd54cd50603ddd9b6306f41ab698cfe6de8",
+        "src/tokpremium/train/evaluate_belebele.py": "b6fc6fe09943a77ac06810e3f46779a6a7046af055f04762e6123f8fbf49c3cd",
+        "src/tokpremium/train/local_retrain.py": "2272120fa7aa411591fa5782d08c38c3872f59d1b557c9471757d6b6996a252b",
+        "src/tokpremium/train/provenance.py": "cb105ec4fab6a8ab985f8080eada3203240676930ffb329662d5886ab40479de",
+        "src/tokpremium/train/stage1.py": "5c5ae67257f564b4beddfb1099fafc7b9b6fdcb1064c7fa6aa0a5a480e879ab0",
+        "src/tokpremium/vocab/__init__.py": "ba54b88f67cce9835590fdc5c78ce5629008ed55a27eb620fbf7408bf7143d31",
+        "src/tokpremium/vocab/continue_bpe.py": "d3099c6d3646c646a5443885b361ca6720c375c905ec115c43825af8da654ca1",
+        "src/tokpremium/vocab/corpus.py": "3714d7c1dc8531de8bb7fdc5c57e4ac8c32bd45bd9717d13525059b4b91c76ab",
+        "src/tokpremium/vocab/decompose.py": "0694ce550e2769e062eafa3713c7b360535408f5a700aeeafc27a58d8a0a0ba3",
+        "src/tokpremium/vocab/init_embeddings.py": "0309308f2a1303dca21bbc9bacd2b3e489ac2cf31e3b97dfcef1229517e94857",
+        "src/tokpremium/vocab/measure.py": "bcf1d56a6ecc1f9ab74d3490deb74bca8fb7cac3e58c0aa28aadb3a0c7589c78",
+        "src/tokpremium/vocab/side_effects.py": "836a5b3530c485181f62c26c897d7ea717b333b5606daea9dc5068313e365a1a",
+        "configs/survey.yaml": "fce8d0cb48bc61c4388b262260b2348b5d8a83bae5433ff07a928d9d561b676e",
+        "configs/vocab.yaml": "90dda4350cbcf8887cc4319e70fd66375ca213827a9698616fdf23b09960a41f"
+      },
+      "python": "3.13.13",
+      "torch": "2.14.1",
+      "transformers": "5.20.2"
+    }
+  },
+  "exact_text_verified": [
+    {
+      "a": "stock_stage1_emb",
+      "b": "expanded_stage1_emb",
+      "identical_raw_text_order": true,
+      "segments": 12041,
+      "raw_bytes": 2097341
+    },
+    {
+      "a": "stock_stage2_text",
+      "b": "expanded_stage2_text",
+      "identical_raw_text_order": true,
+      "segments": 9004,
+      "raw_bytes": 1398373
+    }
+  ],
+  "cumulative_adaptation_cost": {
+    "stock_text": 33434.64024072618,
+    "stock_time": 12665.739609865064,
+    "expanded_text": 31510.220121956256,
+    "expanded_time": 12666.596135754604
+  }
+}

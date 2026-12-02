@@ -16,7 +16,7 @@ from collections.abc import Callable
 
 import torch
 
-from . import common
+from . import common, provenance
 
 
 def sync_device(device: torch.device) -> None:
@@ -166,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         help="number of FLORES sentences to benchmark",
     )
     args = ap.parse_args(argv)
+    execution = provenance.evaluation_record(args)
 
     import transformers
     from transformers import AutoModelForCausalLM, PreTrainedTokenizerFast
@@ -198,6 +199,8 @@ def main(argv: list[str] | None = None) -> int:
             path,
             dtype=torch.bfloat16,
         ).to(dev)
+
+        execution["models"][name] = provenance.checkpoint(path, model)
 
         results[name] = benchmark_prefill(
             model,
@@ -251,6 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     print(json.dumps(report, indent=2, ensure_ascii=False))
+    provenance.save_evaluation(out, execution, texts)
     print(f"wrote {out}", flush=True)
     return 0
 

@@ -31,7 +31,7 @@ pip install -q -U pip
 
 echo
 echo "==> Installing the project and its dependencies (a few minutes)"
-pip install -q -e ".[dev]"
+pip install -q -e ".[train,dev]"
 
 echo
 echo "==> Running the test suite"
