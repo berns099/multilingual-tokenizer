@@ -1,0 +1,4 @@
+{
+  "1024": "All inherited body tensors and embedding prefix exactly equal to +4096 mean-init",
+  "2048": "All inherited body tensors and embedding prefix exactly equal to +4096 mean-init"
+}
